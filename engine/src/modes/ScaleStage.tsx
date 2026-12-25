@@ -149,12 +149,13 @@ const TowerSvg: React.FC<{
     case 'burj-azizi':
       return (
         <svg viewBox="0 0 100 725" preserveAspectRatio="xMidYMax meet" className="h-full w-full overflow-visible">
-          <rect x="48" y="0" width="4" height="105" fill={accent} />
+          <rect x="48" y="0" width="4" height="105" fill={accent} fillOpacity="0.45" />
           <path
             d="M22 725 L22 505 L28 505 L28 315 L34 315 L34 185 L40 185 L40 105 L60 105 L60 185 L66 185 L66 315 L72 315 L72 505 L78 505 L78 725 Z"
-            fill={fill}
-            stroke={stroke}
-            strokeWidth={sw * 2.2}
+            fill={isActive ? `${accent}30` : 'transparent'}
+            stroke={accent}
+            strokeDasharray="14 9"
+            strokeWidth={isActive ? 4.8 : 3.2}
           />
           <line x1="50" y1="105" x2="50" y2="725" stroke="rgba(255,255,255,0.35)" strokeWidth="2" />
         </svg>
