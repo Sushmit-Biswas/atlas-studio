@@ -1,0 +1,21 @@
+# Dependencies & local caches
+node_modules/
+engine/node_modules/
+engine/dist/
+tools/
+
+# Heavy intermediate render artifacts
+output/ep05-frames/
+output/*.wav
+output/preview-*.png
+output/clean-*.png
+output/final-*.png
+output/doc-*.png
+output/fix-*.png
+output/05-race-to-1000m-16x9-15fps.mp4
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db
+.env

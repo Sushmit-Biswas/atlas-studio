@@ -1,0 +1,12 @@
+# Architectural & Product Decision Log (`atlas-studio`)
+
+1. **D1 (Dec 14, 2026) — Resume Track Sequencing:** Built `QuantCheck` (AST leak detector + adversarial backtesting) first, followed by `PaperTrade Arena` (L2 order book + graduation gate), since user already holds a Microsoft 2-month summer internship.
+2. **D2 (Dec 15, 2026) — No Teamwork Orchestrator:** User explicitly requested stopping the hidden Teamwork orchestrator and running direct/normal agents only.
+3. **D3 (Dec 15, 2026) — No Auto-Launch Docker:** Never auto-start Docker Desktop without explicit user permission.
+4. **D4 (Dec 24, 2026) — Pivot to Revenue-First Visual Documentary Engine (`atlas-studio`):** Inspired by *Connect the Dots — Every Metro in India* (57K views / 8 days on 617 subs). Goal: reusable code-to-video website + 1080p MP4 exporter, ₹0/mo, no narrow single-topic lock-in.
+5. **D5 (Dec 24, 2026) — Tech Stack: Vite + React + MapLibre GL v5 + Playwright + `ffmpeg-static` (over Remotion):** Better WebGL/globe determinism, dual interactive website + MP4 export, zero API keys (OpenFreeMap Dark; CARTO now requires key), zero team-size license caps.
+6. **D6 (Dec 24, 2026) — Install All Media Tools on `D:` Drive:** `C:` has limited free space (25.7 GB vs 164.65 GB on `D:`). Installed `ffmpeg-static` and `playwright` + Chromium strictly inside `atlas-studio`.
+7. **D7 (Dec 24, 2026) — Strip Noisy Basemap Labels + Cache SoI India Borders:** Default OpenFreeMap multilingual labels ruined cinematic clarity; stripped all `symbol` layers and overlaid cached `datameet/maps` `india-composite.geojson`.
+8. **D8 (Dec 24, 2026) — Real YouTube Documentary Standard:** Added Cold-Open Hook, Title Reveal, 4 Act Chapter Bumpers, **14 authentic architectural SVG silhouettes**, **22 real Wikipedia/CC photos + bespoke art**, `object-contain` uncropped portrait-safe frames, original stereo WAV soundtrack (`ep05-score.wav`), and End-Screen Outro (`Watch Next` + `Subscribe`).
+9. **D9 (Dec 24, 2026) — YouTube YPP Feb 1, 2027 Doubling:** Prioritized **3–10+ min long-form** over Shorts because YPP ad-revenue thresholds double to **8,000 watch hours / 20M Shorts views** on Feb 1, 2027.
+10. **D10 (Dec 25, 2026) — Visual Polish Pass + Private GitHub Handoff:** Fixed Merdeka 118 blank decode timing (`img.decode()`), removed yellow cross crane on Jeddah Tower Now, reshaped both Jeddah Tower silhouettes to match real photo, raised chart baseline + enlarged all typography, and created `history/` + private repo `Sushmit-Biswas/atlas-studio`.

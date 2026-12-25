@@ -1,0 +1,15 @@
+# Media Asset Credits (Wikimedia Commons)
+
+- `starship-launch.jpg` — File:SpaceX Starbase integration tower quick disconnect arm.jpg (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:SpaceX_Starbase_integration_tower_quick_disconnect_arm.jpg
+- `bullet-train-hsr.jpg` — File:Shinkariyado park under Tokaido Shinkansen viaduct 03.jpg (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Shinkariyado_park_under_Tokaido_Shinkansen_viaduct_03.jpg
+
+## Wikipedia Lead Images
+- `statue-of-unity.jpg` — Wikipedia lead image for **Statue of Unity** (https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Statue_of_Unity.jpg/960px-Statue_of_Unity.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail)
+- `burj-khalifa.jpg` — Wikipedia lead image for **Burj Khalifa** (https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Burj_Khalifa_%28worlds_tallest_building%29_and_the_Dubai_skyline_%2825781049892%29.jpg/960px-Burj_Khalifa_%28worlds_tallest_building%29_and_the_Dubai_skyline_%2825781049892%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail)
+- `merdeka-118.jpg` — Wikipedia lead image for **Merdeka 118** (https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Merdeka_118_20260425_%281%29.jpg/960px-Merdeka_118_20260425_%281%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail)
+- `jeddah-tower.jpg` — Wikipedia lead image for **Jeddah Tower** (https://upload.wikimedia.org/wikipedia/commons/9/9b/Jeddah_Tower_in_November_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled)
+- `pslv-sriharikota.jpg` — Wikipedia lead image for **Polar Satellite Launch Vehicle** (https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/PSLVC62.webp/960px-PSLVC62.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail)
+- `delhi-metro.jpg` — Wikipedia lead image for **Delhi Metro** (https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/DelhiMetroYellowLine.JPG/960px-DelhiMetroYellowLine.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail)
+- `noida-airport.jpg` — Wikipedia lead image for **Noida International Airport** (https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Prime_Minister_of_Bharat%2C_Shri_Narendra_Damodardas_Modi_at_the_inauguration_ceremony_of_the_Noida_International_Airport%2C_Jewar.jpg/960px-Prime_Minister_of_Bharat%2C_Shri_Narendra_Damodardas_Modi_at_the_inauguration_ceremony_of_the_Noida_International_Airport%2C_Jewar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail)
+- `bengaluru-metro.jpg` — Wikipedia lead image for **Namma Metro** (https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Namma_metro.jpg/960px-Namma_metro.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail)
+- `wenchang-launch.jpg` — Wikipedia lead image for **Wenchang Space Launch Site** (https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Launch_of_Tianhe_Core_Module_%28Cropped%29.jpg/960px-Launch_of_Tianhe_Core_Module_%28Cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail)
