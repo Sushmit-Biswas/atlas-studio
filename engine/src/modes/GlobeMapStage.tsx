@@ -159,7 +159,7 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
                 oi !== idx &&
                 stopLabels[oi] &&
                 o[0] >= pt[0] &&
-                Math.abs(o[0] - pt[0]) < 5.5 &&
+                Math.abs(o[0] - pt[0]) < 2.2 &&
                 Math.abs(o[1] - pt[1]) < 1.2
             );
             const flipLeft = hasEastNeighbor;
@@ -222,27 +222,33 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
           map.setLayoutProperty(lyr.id, 'visibility', 'none');
           continue;
         }
-        // Richer midnight-blue water contrast so the globe pops cleanly instead of muddy grey
+        // High-contrast editorial dark palette so land, coastlines & borders clearly pop!
         if (lyr.type === 'background') {
-          map.setPaintProperty(lyr.id, 'background-color', '#0a101d');
+          map.setPaintProperty(lyr.id, 'background-color', '#18263b');
         } else if (lyr.id === 'water' && lyr.type === 'fill') {
-          map.setPaintProperty(lyr.id, 'fill-color', '#050b16');
+          map.setPaintProperty(lyr.id, 'fill-color', '#061124');
         } else if (lyr.id.includes('waterway') && lyr.type === 'line') {
-          map.setPaintProperty(lyr.id, 'line-color', '#0c1c30');
+          map.setPaintProperty(lyr.id, 'line-color', '#122947');
         } else if (lyr.id.includes('landuse') || lyr.id.includes('landcover') || lyr.id.includes('park')) {
           if (lyr.type === 'fill') {
-            map.setPaintProperty(lyr.id, 'fill-opacity', 0.14);
+            map.setPaintProperty(lyr.id, 'fill-opacity', 0.22);
           }
         } else if (lyr.id.includes('boundary_state') || lyr.id.includes('admin_1') || lyr.id.includes('subnational')) {
           // Hide noisy internal province borders on global views so it doesn't look cluttered
           if (episode.mode === 'globe') {
             map.setLayoutProperty(lyr.id, 'visibility', 'none');
           } else if (lyr.type === 'line') {
-            map.setPaintProperty(lyr.id, 'line-opacity', 0.18);
+            map.setPaintProperty(lyr.id, 'line-color', '#2d4563');
+            map.setPaintProperty(lyr.id, 'line-opacity', 0.35);
           }
         } else if (lyr.id.includes('boundary') && lyr.type === 'line') {
-          map.setPaintProperty(lyr.id, 'line-color', '#334155');
-          map.setPaintProperty(lyr.id, 'line-opacity', 0.6);
+          map.setPaintProperty(lyr.id, 'line-color', '#5d7b9e');
+          map.setPaintProperty(lyr.id, 'line-opacity', 0.85);
+        } else if (lyr.id.includes('highway') || lyr.id.includes('motorway') || lyr.id.includes('road')) {
+          if (lyr.type === 'line') {
+            map.setPaintProperty(lyr.id, 'line-color', '#283d58');
+            map.setPaintProperty(lyr.id, 'line-opacity', 0.45);
+          }
         }
       }
 
@@ -278,8 +284,8 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
           type: 'fill',
           source: 'india-soi',
           paint: {
-            'fill-color': '#1e293b',
-            'fill-opacity': 0.28,
+            'fill-color': '#213754',
+            'fill-opacity': 0.45,
           },
         });
         map.addLayer({
