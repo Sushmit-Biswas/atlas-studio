@@ -24,9 +24,32 @@ export const SceneCardOverlay: React.FC<SceneCardProps> = ({ episode, event, cur
             </div>
           ))}
         </div>
-        {/* Empty, clear areas for YouTube's own end-screen video and subscribe elements */}
-        <div className="card-slot" style={{ left: 120 }}>Watch next</div>
-        <div className="card-slot" style={{ left: 1160 }}>Subscribe</div>
+        {/* Clean single callout for a new channel (no empty "Watch next" placeholder box) */}
+        <div
+          style={{
+            position: 'absolute',
+            left: 120,
+            right: 120,
+            top: 660,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            borderTop: '2px solid #f2eee322',
+            paddingTop: 48,
+          }}
+        >
+          <div>
+            <div className="display" style={{ fontSize: 64, color: '#ffb000' }}>
+              Subscribe for more visual stories
+            </div>
+            <div style={{ fontSize: 30, color: '#93a9c4', marginTop: 10 }}>
+              New maps, engineering comparisons, and data documentaries.
+            </div>
+          </div>
+          <div className="display" style={{ fontSize: 42, color: '#07111f', background: '#ffb000', padding: '18px 42px', borderRadius: 12 }}>
+            Drop your guess below
+          </div>
+        </div>
       </div>
     );
   }

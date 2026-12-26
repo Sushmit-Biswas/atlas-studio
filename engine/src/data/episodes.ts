@@ -1,7 +1,7 @@
 import type { Episode } from '../types';
 
 /**
- * EP 01 — 2026's Reusable Rocket Shock (Full Multi-Beat 3D Globe Episode)
+ * EP 01 - 2026's Reusable Rocket Shock (Full Multi-Beat 3D Globe Episode)
  * Narrow, timely Dec 2026 angle (NOT generic "every launch since 1957"):
  * Focuses on Dec 21–22 SpaceX Starship Flight 16 double catch + China reuse + India's 1st private orbit!
  */
@@ -32,7 +32,7 @@ export const EPISODE_ROCKET_LAUNCHES: Episode = {
       id: 'intro',
       time: 0,
       heroValue: '2026',
-      dateLabel: 'Jan — Dec 2026 · Global Orbital Snapshot',
+      dateLabel: 'Jan - Dec 2026 · Global Orbital Snapshot',
       deltaBadge: '~304 ATTEMPTS',
       badge: 'World Overview',
       accent: '#38bdf8',
@@ -87,7 +87,7 @@ export const EPISODE_ROCKET_LAUNCHES: Episode = {
       accent: '#38bdf8',
       title: 'Cape Canaveral',
       subtitle: 'SLC-40 & LC-39A High-Cadence Factory',
-      caption: 'By March, SpaceX was flying Falcon 9 every ~2.6 days — logging 138–141 orbital launches across 2026.',
+      caption: 'By March, SpaceX was flying Falcon 9 every ~2.6 days, logging 138-141 orbital launches across 2026.',
       stats: [
         { label: 'SpaceX 2026', value: '~140' },
         { label: 'Share of World', value: '~46%' },
@@ -108,7 +108,7 @@ export const EPISODE_ROCKET_LAUNCHES: Episode = {
       accent: '#0ea5e9',
       title: 'California',
       subtitle: 'Polar & Sun-Synchronous Corridor',
-      caption: 'Pairing Florida with Vandenberg gave the US ~174 orbital attempts — nearly double second-place China.',
+      caption: 'Pairing Florida with Vandenberg gave the US ~174 orbital attempts, nearly double second-place China.',
       stats: [
         { label: 'USA Total 2026', value: '~174' },
         { label: 'vs China', value: '+79 ahead' },
@@ -151,7 +151,7 @@ export const EPISODE_ROCKET_LAUNCHES: Episode = {
       accent: '#f97316',
       title: 'Wenchang & Jiuquan',
       subtitle: 'Long March 10B + LandSpace Zhuque-3',
-      caption: 'China flew ~95 times (~30 commercial) — hitting a sea-net catch on Long March 10B and recovering Zhuque-3.',
+      caption: 'China flew ~95 times (~30 commercial), hitting a sea-net catch on Long March 10B and recovering Zhuque-3.',
       mediaSrc: '/media/wenchang-launch.jpg',
       mediaCaption: 'Wenchang Space Launch Site, Hainan',
       stats: [
@@ -174,7 +174,7 @@ export const EPISODE_ROCKET_LAUNCHES: Episode = {
       accent: '#a855f7',
       title: 'Baikonur',
       subtitle: 'Kazakhstan / Russia',
-      caption: 'Russia orbited ~60 spacecraft across ~18 launches — now operating at roughly 1/10th of US launch volume.',
+      caption: 'Russia orbited ~60 spacecraft across ~18 launches, roughly 1/10th of US launch volume.',
       stats: [
         { label: 'Russia 2026', value: '~18' },
         { label: 'Spacecraft Orbited', value: '~60' },
@@ -274,7 +274,7 @@ export const EPISODE_ROCKET_LAUNCHES: Episode = {
 };
 
 /**
- * EP 02 — India's Transport Map Transformed (2025–2029) · RECOMMENDED #1 UPLOAD!
+ * EP 02 - India's Transport Map Transformed (2025-2029) · RECOMMENDED #1 UPLOAD!
  * Full Multi-Beat 2D Vector Map with Survey of India-aligned GeoJSON, exact dot-to-dot corridors,
  * curated clean labels, and real documentary photo cards!
  */
@@ -324,7 +324,7 @@ export const EPISODE_INDIA_TRANSPORT: Episode = {
 };
 
 /**
- * EP 05 — Race to 1,000 Metres (FULL 3m30s / 210s YouTube Documentary!)
+ * EP 05 - Race to 1,000 Metres (FULL 3m30s / 210s YouTube Documentary!)
  * Cold-Open Hook -> Title Card -> 4 Acts (14 Authentic Silhouettes + Real Photos) -> End-Screen Outro
  */
 export const EPISODE_SKYSCRAPERS: Episode = {
@@ -367,7 +367,7 @@ export const EPISODE_SKYSCRAPERS: Episode = {
       gallery: ['/media/shanghai-tower.jpg', '/media/merdeka-118.jpg', '/media/jeddah-tower.jpg'],
       accent: '#facc15',
       title: 'No building has ever reached one kilometre.',
-      caption: 'Right now in Saudi Arabia, one skyscraper just passed 502 metres — and it’s chasing a height never achieved in human history.',
+      caption: 'Right now in Saudi Arabia, one tower just passed 502 metres. It is chasing a height no building has ever hit.',
       mediaSrc: '/media/jeddah-tower.jpg',
       stats: [],
       camera: { center: [39.08, 21.73], zoom: 4 },
@@ -396,7 +396,7 @@ export const EPISODE_SKYSCRAPERS: Episode = {
       id: 'act1',
       time: 16,
       sceneKind: 'chapter',
-      chapterLabel: 'ACT I · 1199 — 2018',
+      chapterLabel: 'ACT I · 1199 - 2018',
       heroValue: '73 m → 330 m',
       dateLabel: 'Monuments & Iron Giants',
       badge: 'Chapter 1',
@@ -441,7 +441,7 @@ export const EPISODE_SKYSCRAPERS: Episode = {
       accent: '#e2e8f0',
       title: 'Taj Mahal',
       subtitle: 'Agra, India · Same Height as Qutub!',
-      caption: 'Almost identical in height to Qutub Minar, the Taj Mahal looks far wider — proving proportion matters as much as height.',
+      caption: 'Almost the same height as Qutub Minar, the Taj Mahal is much wider. Proportion changes how tall a building feels.',
       mediaSrc: '/media/taj-mahal.jpg',
       mediaCaption: 'Taj Mahal, Agra, Uttar Pradesh (73 m)',
       fact: 'Its four minarets lean slightly outward so an earthquake won’t topple them onto the dome.',
@@ -462,7 +462,7 @@ export const EPISODE_SKYSCRAPERS: Episode = {
       accent: '#f59e0b',
       title: 'Statue of Unity',
       subtitle: '240 m incl. base · Completed 2018',
-      caption: 'The world’s tallest freestanding statue towers 182 m — nearly 2.5× the Taj Mahal, yet still tiny next to megatalls.',
+      caption: 'The world’s tallest freestanding statue stands 182 m tall. That is nearly 2.5× the Taj Mahal, yet still small beside modern megatalls.',
       mediaSrc: '/media/statue-of-unity.jpg',
       mediaCaption: 'Statue of Unity, Kevadia, Gujarat (182 m)',
       fact: 'Built with over 1,850 tonnes of bronze cladding overlooking the Narmada River.',
@@ -483,7 +483,7 @@ export const EPISODE_SKYSCRAPERS: Episode = {
       accent: '#fbbf24',
       title: 'Eiffel Tower',
       subtitle: 'Paris, France · Held #1 for 41 Years',
-      caption: 'In 1889, iron let Paris double the height of stone monuments — opening the race toward the modern skyscraper.',
+      caption: 'In 1889, iron let Paris double the height of stone monuments, starting the race toward modern skyscrapers.',
       mediaSrc: '/media/eiffel-tower.jpg',
       mediaCaption: 'Eiffel Tower, Paris (330 m incl. antenna)',
       fact: 'Thermal expansion makes the tower grow up to 15 cm taller every summer.',
@@ -498,7 +498,7 @@ export const EPISODE_SKYSCRAPERS: Episode = {
       id: 'act2',
       time: 60,
       sceneKind: 'chapter',
-      chapterLabel: 'ACT II · 1931 — 2014',
+      chapterLabel: 'ACT II · 1931 - 2014',
       heroValue: '443 m → 541 m',
       dateLabel: 'Steel Skeletons & The Shift East',
       badge: 'Chapter 2',
@@ -522,7 +522,7 @@ export const EPISODE_SKYSCRAPERS: Episode = {
       accent: '#60a5fa',
       title: 'Empire State',
       subtitle: 'Built in just 410 Days (1931)',
-      caption: 'During the Great Depression, crews raised 4.5 floors per week — finishing the world’s tallest building in 13 months.',
+      caption: 'During the Great Depression, crews raised 4.5 floors per week and finished the world’s tallest building in 13 months.',
       mediaSrc: '/media/empire-state.jpg',
       mediaCaption: 'Empire State Building, Manhattan (443 m)',
       fact: 'Held the global #1 title from 1931 until the Twin Towers rose in 1970.',
@@ -564,7 +564,7 @@ export const EPISODE_SKYSCRAPERS: Episode = {
       accent: '#93c5fd',
       title: 'One WTC',
       subtitle: 'Lower Manhattan · Completed 2014',
-      caption: 'Symbolic height: exactly 1,776 feet — marking the year of US independence and towering over New York today.',
+      caption: 'Its height is exactly 1,776 feet, matching the year of US independence. It is still the tallest building in the Americas.',
       mediaSrc: '/media/one-wtc.jpg',
       mediaCaption: 'One World Trade Center, NYC (541.3 m)',
       fact: 'Reinforced concrete core extends up 90+ stories for extreme structural resilience.',
@@ -579,7 +579,7 @@ export const EPISODE_SKYSCRAPERS: Episode = {
       id: 'act3',
       time: 96,
       sceneKind: 'chapter',
-      chapterLabel: 'ACT III · 2015 — 2026',
+      chapterLabel: 'ACT III · 2015 - 2026',
       heroValue: '555 m → 679 m',
       dateLabel: 'Aerodynamics & Crystalline Spires',
       badge: 'Chapter 3',
@@ -624,7 +624,7 @@ export const EPISODE_SKYSCRAPERS: Episode = {
       accent: '#06b6d4',
       title: 'Shanghai Tower',
       subtitle: 'Pudong, China · 128 Floors',
-      caption: 'A 120-degree spiral twist cuts peak wind loads by 24% — saving millions of dollars in steel structure.',
+      caption: 'A 120-degree twist cuts peak wind loads by 24%, saving a huge amount of structural steel.',
       mediaSrc: '/media/shanghai-tower.jpg',
       mediaCaption: 'Shanghai Tower, Lujiazui (632 m)',
       fact: 'Houses a 1,000-ton tuned mass damper that stabilizes the spire during typhoons.',
@@ -645,7 +645,7 @@ export const EPISODE_SKYSCRAPERS: Episode = {
       accent: '#22c55e',
       title: 'Merdeka 118',
       subtitle: '678.9 m · Malaysia',
-      caption: 'Just days ago (Dec 15, 2026), “The View at 118” opened — giving Malaysia Southeast Asia’s highest deck.',
+      caption: 'On December 15, 2026, “The View at 118” opened, giving Malaysia Southeast Asia’s highest observation deck.',
       mediaSrc: '/media/merdeka-118.jpg',
       mediaCaption: 'Merdeka 118 faceted diamond tower (678.9 m)',
       fact: 'Its asymmetrical 160 m spire pushes it 47 m past Shanghai Tower.',
@@ -684,7 +684,7 @@ export const EPISODE_SKYSCRAPERS: Episode = {
       accent: '#38bdf8',
       title: 'Jeddah Tower (Now)',
       subtitle: 'Restarted from ~63 fl in Jan 2025',
-      caption: 'In December 2026, Jeddah Tower crossed 502 m and 125 floors — adding ~62 floors in under two years.',
+      caption: 'In December 2026, Jeddah Tower crossed 502 m and 125 floors, adding about 62 floors in under two years.',
       mediaSrc: '/media/jeddah-tower.jpg',
       mediaCaption: 'Jeddah Tower passing 500 m (Dec 2026)',
       fact: 'Already taller than Petronas Towers & Empire State while still only halfway done!',
@@ -726,7 +726,7 @@ export const EPISODE_SKYSCRAPERS: Episode = {
       accent: '#f97316',
       title: 'Burj Khalifa',
       subtitle: 'Dubai, UAE · 163 Floors',
-      caption: 'For over 16 straight years, Burj Khalifa has defended #1 — more than 11× taller than the Taj Mahal.',
+      caption: 'For over 16 straight years, Burj Khalifa has held #1. It is more than 11× taller than the Taj Mahal.',
       mediaSrc: '/media/burj-khalifa.jpg',
       mediaCaption: 'Burj Khalifa, Downtown Dubai (828 m)',
       fact: 'At sunset on the top floor, daylight lasts nearly 3 minutes longer than on the street.',

@@ -70,11 +70,21 @@ const ff = spawn(ffmpeg, [
 ], { stdio: ['pipe', 'ignore', 'inherit'] });
 
 const total = Math.round((to - from) * fps);
+const brokenImages = new Set();
 for (let f = 0; f < total; f++) {
-  await page.evaluate(async (t) => {
+  const missing = await page.evaluate(async (t) => {
     await window.__ATLAS_SEEK__(t);
     await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+    return [...document.images]
+      .filter((i) => !i.complete || i.naturalWidth === 0)
+      .map((i) => i.getAttribute('src') || '(no src)');
   }, from + f / fps);
+  for (const src of missing) {
+    if (!brokenImages.has(src)) {
+      brokenImages.add(src);
+      console.error(`BROKEN_IMAGE at t=${(from + f / fps).toFixed(1)}s: ${src}`);
+    }
+  }
   const jpg = await page.screenshot({ type: 'jpeg', quality: 95 });
   if (!ff.stdin.write(jpg)) await once(ff.stdin, 'drain');
   if (f % (fps * 5) === 0) console.log(`${f}/${total} frames`);
@@ -82,5 +92,6 @@ for (let f = 0; f < total; f++) {
 ff.stdin.end();
 const [code] = await once(ff, 'close');
 await browser.close();
+if (brokenImages.size > 0) console.error('WARNING: broken images detected:', [...brokenImages]);
 if (code !== 0) throw new Error(`ffmpeg exited with ${code}`);
 console.log('Wrote', out);
