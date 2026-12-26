@@ -28,6 +28,8 @@ npm run dev
 
 Open the local URL printed by Vite to preview **Episode #1 (Every Rocket Launch of 2026)** and **Episode #2 (India's Transport Map 2025–2029)** interactively—switch between **16:9 (YouTube)** and **9:16 (Shorts/Reels)**, scrub the timeline, enable procedural ambient/SFX audio, and hit Play!
 
+The episode selector also includes EP 03, *Cricket's Road to 2027*. Its sources and map-route caveats are in [`episodes/03-crickets-road-to-2027/SOURCES.md`](episodes/03-crickets-road-to-2027/SOURCES.md).
+
 ## Exporting Silky 60fps MP4 (No Laggy Screen Recording)
 
 Requires Playwright + FFmpeg (`npm i -D playwright` + `winget install Gyan.FFmpeg`):
@@ -41,3 +43,4 @@ node scripts/export-video.mjs --episode 01-every-rocket-launch-2026 --aspect 16:
 ## Research Notes
 - Ranked Episode Master Plan: [`brain/research/ranked-episode-plan.md`](brain/research/ranked-episode-plan.md)
 - Verified Tech Stack & Audio Guide: [`brain/research/tech-stack-and-audio.md`](brain/research/tech-stack-and-audio.md)
+- EP 03 cricket source notes: [`episodes/03-crickets-road-to-2027/SOURCES.md`](episodes/03-crickets-road-to-2027/SOURCES.md)
