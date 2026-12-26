@@ -252,7 +252,7 @@ export const ScaleStage: React.FC<ScaleStageProps> = ({
   const startOf = (id: string) => beats.find((e) => e.scaleHighlightId === id)?.time ?? Infinity;
   const fit = (t: number) => {
     const shown = items.filter((i) => startOf(i.id) <= t).map((i) => i.heightMeters);
-    return Math.min(1080, Math.max(100, Math.max(0, ...shown) * 1.3));
+    return Math.min(1150, Math.max(100, Math.max(0, ...shown) * 1.3));
   };
   const last = [...beats].reverse().find((e) => e.time <= currentTime);
   const maxHeight = last
@@ -268,7 +268,7 @@ export const ScaleStage: React.FC<ScaleStageProps> = ({
       className={`relative flex h-full w-full items-end overflow-hidden bg-gradient-to-b from-[#02050c] via-[#060d1e] to-[#0a1428] ${
         isVertical
           ? 'justify-center px-3 pt-64 pb-56'
-          : 'justify-end pl-[680px] pr-[70px] pt-[150px] pb-[290px]'
+          : 'justify-end pl-[680px] pr-[70px] pt-[150px] pb-[310px]'
       }`}
     >
       {/* Subtle blueprint star/grid background removing dead blackness */}
@@ -342,7 +342,7 @@ export const ScaleStage: React.FC<ScaleStageProps> = ({
 
               <div
                 className="display absolute top-full left-1/2 -translate-x-1/2 whitespace-nowrap"
-                style={{ fontSize: 28, marginTop: items.indexOf(item) % 2 ? 46 : 12, color: isActive ? '#ffb000' : '#f2eee3' }}
+                style={{ fontSize: 28, marginTop: items.indexOf(item) % 2 ? 42 : 12, color: isActive ? '#ffb000' : '#f2eee3' }}
               >
                 {item.shortName}
               </div>

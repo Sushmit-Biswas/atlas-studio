@@ -13,9 +13,11 @@ export const SceneCardOverlay: React.FC<SceneCardProps> = ({ episode, event, cur
 
   if (kind === 'outro') {
     return (
-      <div className="card">
-        <h2 className="display card-outro-title">{event.title}</h2>
-        <p className="card-outro-text">{event.caption}</p>
+      <div className="card card-outro">
+        <div>
+          <h2 className="display card-outro-title">{event.title}</h2>
+          <p className="card-outro-text">{event.caption}</p>
+        </div>
         <div className="card-stats">
           {event.stats.map((s) => (
             <div key={s.label}>
@@ -27,15 +29,11 @@ export const SceneCardOverlay: React.FC<SceneCardProps> = ({ episode, event, cur
         {/* Clean single callout for a new channel (no empty "Watch next" placeholder box) */}
         <div
           style={{
-            position: 'absolute',
-            left: 120,
-            right: 120,
-            top: 660,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             borderTop: '2px solid #f2eee322',
-            paddingTop: 48,
+            paddingTop: 40,
           }}
         >
           <div>
@@ -47,7 +45,7 @@ export const SceneCardOverlay: React.FC<SceneCardProps> = ({ episode, event, cur
             </div>
           </div>
           <div className="display" style={{ fontSize: 42, color: '#07111f', background: '#ffb000', padding: '18px 42px', borderRadius: 12 }}>
-            Drop your guess below
+            {event.ctaLabel ?? 'Comment below'}
           </div>
         </div>
       </div>
@@ -55,9 +53,12 @@ export const SceneCardOverlay: React.FC<SceneCardProps> = ({ episode, event, cur
   }
 
   const photos = event.gallery ?? (event.mediaSrc ? [event.mediaSrc] : []);
+  const numericHook = kind === 'hook' && /^\d+$/.test(event.heroValue);
   const count = scale && kind === 'hook'
     ? `${Math.round(1000 * ease(t / 3.2)).toLocaleString('en-US')} m`
-    : event.heroValue;
+    : numericHook
+      ? `${Math.round(Number(event.heroValue) * ease(t / 3.0)).toLocaleString('en-US')}`
+      : event.heroValue;
 
   return (
     <div className="card">

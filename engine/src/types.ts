@@ -69,6 +69,8 @@ export interface TimelineEvent {
   scaleHighlightId?: string;
   /** Optional SFX trigger name */
   sfx?: 'tick' | 'pulse' | 'impact' | 'whoosh';
+  /** Optional custom CTA label on outro cards */
+  ctaLabel?: string;
 }
 
 export type TowerSilhouette =

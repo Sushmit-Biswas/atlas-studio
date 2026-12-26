@@ -14,6 +14,7 @@ declare global {
     __ATLAS_SET_EPISODE__?: (id: string) => void;
     __ATLAS_DURATION__?: number;
     __ATLAS_EVENTS__?: Array<{ time: number; sceneKind?: string }>;
+    __ATLAS_MEDIA__?: string[];
   }
 }
 
@@ -89,6 +90,11 @@ export const App: React.FC = () => {
   useEffect(() => {
     window.__ATLAS_DURATION__ = episode.durationSec;
     window.__ATLAS_EVENTS__ = episode.events.map((e) => ({ time: e.time, sceneKind: e.sceneKind }));
+    window.__ATLAS_MEDIA__ = [
+      ...new Set(
+        episode.events.flatMap((e) => [e.mediaSrc, ...(e.gallery ?? [])]).filter((s): s is string => Boolean(s))
+      ),
+    ];
     if (captureMode) document.documentElement.classList.add('atlas-capture');
     window.__ATLAS_SET_EPISODE__ = (id: string) => {
       if (EPISODES.some((e) => e.id === id)) {
@@ -109,6 +115,7 @@ export const App: React.FC = () => {
       const map = mapRef.current;
       if (map && episode.mode !== 'scale') {
         map.triggerRepaint();
+        await new Promise((r) => requestAnimationFrame(r));
         await new Promise<void>((resolve) => {
           if (map.loaded() && map.areTilesLoaded()) {
             resolve();

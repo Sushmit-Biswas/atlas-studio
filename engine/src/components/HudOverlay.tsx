@@ -14,7 +14,15 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({ episode, activeEvent: ev
       <div key={ev.id} className="hud-column atlas-caption-in">
         <h1 className="display hud-title">{ev.title}</h1>
         {ev.subtitle && <div className="hud-subtitle">{ev.subtitle}</div>}
-        <div className="display hud-value" style={{ color: ev.accent, fontSize: ev.heroValue.length > 7 ? 140 : 180 }}>{ev.heroValue}</div>
+        <div
+          className="display hud-value"
+          style={{
+            color: ev.accent,
+            fontSize: ev.heroValue.length > 10 ? 102 : ev.heroValue.length > 7 ? 136 : 180,
+          }}
+        >
+          {ev.heroValue}
+        </div>
         <div className="hud-date">{ev.dateLabel}</div>
         <div className="hud-stats">
           {ev.stats.map((s) => (

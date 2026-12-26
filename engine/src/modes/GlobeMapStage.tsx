@@ -57,18 +57,21 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
   /** Camera glide, slow push-in, and routes/arcs drawing on, all derived from the clock */
   const animateMap = (map: maplibregl.Map, ev: TimelineEvent, t: number) => {
     const prev = episode.events[episode.events.indexOf(ev) - 1] ?? ev;
+    const prevDur = Math.max(0, ev.time - prev.time);
     const dt = t - ev.time;
     const k = ease(dt / 2.6);
     const a = prev.camera;
     const b = ev.camera;
+    const prevEndZoom = a.zoom + 0.25 * clamp01((prevDur - 2.6) / 14);
+    const prevEndBearing = (a.bearing ?? 0) + 3 * clamp01(prevDur / 18);
     map.jumpTo({
       center: [lerp(a.center[0], b.center[0], k), lerp(a.center[1], b.center[1], k)],
-      zoom: lerp(a.zoom + 0.25, b.zoom, k) + 0.25 * clamp01((dt - 2.6) / 14),
+      zoom: lerp(prevEndZoom, b.zoom, k) + 0.25 * clamp01((dt - 2.6) / 14),
       pitch: lerp(a.pitch ?? 0, b.pitch ?? 0, k),
-      bearing: lerp(a.bearing ?? 0, b.bearing ?? 0, k) + 3 * clamp01(dt / 18),
+      bearing: lerp(prevEndBearing, b.bearing ?? 0, k) + 3 * clamp01(dt / 18),
       padding: { top: 20, right: 40, bottom: 220, left: 660 },
     });
-    const draw = ease((dt - 1.8) / 4);
+    const draw = ease((dt - 0.8) / 2.8);
     const partial = (pts: Array<[number, number]>) => {
       const x = draw * (pts.length - 1);
       const n = Math.floor(x);
@@ -100,7 +103,7 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
     if (markerRef.current && markerElRef.current) {
       markerRef.current.setLngLat(ev.coord);
       const label = ev.pinLabel
-        ? `<span style="position:absolute;left:18px;top:50%;transform:translateY(-50%);white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;letter-spacing:0.12em;color:#fff;background:rgba(5,7,13,0.82);border:1px solid ${ev.accent}88;padding:2px 7px;border-radius:6px;box-shadow:0 0 12px ${ev.accent}44;">${ev.pinLabel}</span>`
+        ? `<span style="position:absolute;left:18px;top:50%;transform:translateY(-50%);white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;letter-spacing:0.12em;color:#fff;background:rgba(5,7,13,0.86);border:1px solid ${ev.accent}88;padding:5px 12px;border-radius:8px;box-shadow:0 0 12px ${ev.accent}44;">${ev.pinLabel}</span>`
         : '';
       markerElRef.current.innerHTML = `
         <span class="atlas-pulse-ring" style="position:absolute;left:50%;top:50%;width:22px;height:22px;border-radius:9999px;background:${ev.accent};"></span>
@@ -121,9 +124,9 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
       const el = document.createElement('div');
       el.className = 'pointer-events-none flex items-center gap-1.5';
       const lblHtml = arc.label
-        ? `<span style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;letter-spacing:0.06em;color:#e2e8f0;background:rgba(5,7,13,0.82);border:1px solid ${arcColor}66;padding:1px 6px;border-radius:5px;white-space:nowrap;">${arc.label}</span>`
+        ? `<span style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;letter-spacing:0.06em;color:#e2e8f0;background:rgba(5,7,13,0.86);border:1px solid ${arcColor}66;padding:5px 12px;border-radius:8px;white-space:nowrap;">${arc.label}</span>`
         : '';
-      el.innerHTML = `<span style="width:8px;height:8px;border-radius:9999px;background:#fff;border:2px solid ${arcColor};box-shadow:0 0 10px ${arcColor};display:inline-block;"></span>${lblHtml}`;
+      el.innerHTML = `<span style="width:12px;height:12px;border-radius:9999px;background:#fff;border:2px solid ${arcColor};box-shadow:0 0 10px ${arcColor};display:inline-block;"></span>${lblHtml}`;
       const m = new maplibregl.Marker({ element: el, anchor: 'left', offset: [-4, 0] })
         .setLngLat(arc.to)
         .addTo(map);
@@ -150,11 +153,24 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
           const isActiveCoord =
             Math.abs(pt[0] - ev.coord[0]) < 0.02 && Math.abs(pt[1] - ev.coord[1]) < 0.02;
           const lbl = stopLabels[idx];
-          if (lbl && !isActiveCoord) {
+          if (lbl && !(isActiveCoord && ev.pinLabel)) {
+            const hasEastNeighbor = ev.route!.some(
+              (o, oi) =>
+                oi !== idx &&
+                stopLabels[oi] &&
+                o[0] >= pt[0] &&
+                Math.abs(o[0] - pt[0]) < 5.5 &&
+                Math.abs(o[1] - pt[1]) < 1.2
+            );
+            const flipLeft = hasEastNeighbor;
             const el = document.createElement('div');
-            el.className = 'pointer-events-none flex items-center gap-1.5';
-            el.innerHTML = `<span style="width:${isEndpoint ? 10 : 7}px;height:${isEndpoint ? 10 : 7}px;border-radius:9999px;background:#fff;border:2px solid ${ev.accent};box-shadow:0 0 12px ${ev.accent};display:inline-block;"></span><span style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;letter-spacing:0.06em;color:#f8fafc;background:rgba(5,7,13,0.78);border:1px solid ${ev.accent}55;padding:1px 6px;border-radius:5px;white-space:nowrap;">${lbl}</span>`;
-            const m = new maplibregl.Marker({ element: el, anchor: 'left', offset: [-5, 0] })
+            el.className = `pointer-events-none flex items-center gap-1.5 ${flipLeft ? 'flex-row-reverse' : ''}`;
+            el.innerHTML = `<span style="width:${isEndpoint ? 14 : 10}px;height:${isEndpoint ? 14 : 10}px;border-radius:9999px;background:#fff;border:2px solid ${ev.accent};box-shadow:0 0 12px ${ev.accent};display:inline-block;"></span><span style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;letter-spacing:0.06em;color:#f8fafc;background:rgba(5,7,13,0.84);border:1px solid ${ev.accent}55;padding:5px 12px;border-radius:8px;white-space:nowrap;">${lbl}</span>`;
+            const m = new maplibregl.Marker({
+              element: el,
+              anchor: flipLeft ? 'right' : 'left',
+              offset: flipLeft ? [7, 0] : [-5, 0],
+            })
               .setLngLat(pt)
               .addTo(map);
             stopMarkersRef.current.push(m);
@@ -450,6 +466,7 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
       <div ref={containerRef} className="h-full w-full" />
       <div className="atlas-vignette pointer-events-none absolute inset-0 z-10" />
       <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[760px] bg-gradient-to-r from-[#07111f] via-[#07111f]/85 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[240px] bg-gradient-to-t from-[#07111f] via-[#07111f]/75 to-transparent" />
     </div>
   );
 };

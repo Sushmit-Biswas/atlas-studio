@@ -74,6 +74,11 @@ try {
   await page.evaluate(() => document.fonts.ready);
   const duration = await page.evaluate(() => window.__ATLAS_DURATION__);
   const events = await page.evaluate(() => window.__ATLAS_EVENTS__);
+  const mediaList = await page.evaluate(() => window.__ATLAS_MEDIA__ ?? []);
+  const missingMedia = mediaList.filter((m) => !fs.existsSync(path.join(root, 'engine', 'public', m.replace(/^\/+/, ''))));
+  if (missingMedia.length > 0) {
+    throw new Error(`Preflight failed — missing media file(s) under engine/public/: ${missingMedia.join(', ')}`);
+  }
   const from = opt('from', 0);
   const to = opt('to', duration);
   if (!Number.isFinite(duration) || duration <= 0) throw new Error('Episode duration is invalid');
