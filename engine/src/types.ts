@@ -41,6 +41,8 @@ export interface TimelineEvent {
   caption: string;
   /** Optional floating editorial visual photo/card (path under public/) */
   mediaSrc?: string;
+  /** Several photos shown side by side on full-screen cards */
+  gallery?: string[];
   /** Optional caption shown beneath the floating visual card */
   mediaCaption?: string;
   /** Secondary short stat lines displayed in left HUD */

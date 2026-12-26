@@ -1,12 +1,12 @@
 import React, { useEffect, useRef } from 'react';
 import maplibregl, { type GeoJSONSource } from 'maplibre-gl';
 import type { Episode, TimelineEvent } from '../types';
+import { clamp01, ease, lerp } from '../anim';
 
 interface GlobeMapStageProps {
   episode: Episode;
   activeEvent: TimelineEvent;
-  /** Instant deterministic camera jump for frame-by-frame MP4 capture */
-  instantCamera?: boolean;
+  currentTime: number;
   onMapReady?: (map: maplibregl.Map) => void;
 }
 
@@ -39,7 +39,7 @@ async function loadIndiaGeoJson(): Promise<GeoJSON.GeoJSON> {
 export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
   episode,
   activeEvent,
-  instantCamera = false,
+  currentTime,
   onMapReady,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -50,16 +50,57 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
   const contextMarkersRef = useRef<maplibregl.Marker[]>([]);
   const styleReadyRef = useRef<boolean>(false);
   const activeEventRef = useRef<TimelineEvent>(activeEvent);
-  const instantCameraRef = useRef<boolean>(instantCamera);
+  const timeRef = useRef(currentTime);
   activeEventRef.current = activeEvent;
-  instantCameraRef.current = instantCamera;
+  timeRef.current = currentTime;
 
-  const applyEventToMap = (map: maplibregl.Map, ev: TimelineEvent, allEvents: TimelineEvent[], instant: boolean) => {
+  /** Camera glide, slow push-in, and routes/arcs drawing on, all derived from the clock */
+  const animateMap = (map: maplibregl.Map, ev: TimelineEvent, t: number) => {
+    const prev = episode.events[episode.events.indexOf(ev) - 1] ?? ev;
+    const dt = t - ev.time;
+    const k = ease(dt / 2.6);
+    const a = prev.camera;
+    const b = ev.camera;
+    map.jumpTo({
+      center: [lerp(a.center[0], b.center[0], k), lerp(a.center[1], b.center[1], k)],
+      zoom: lerp(a.zoom + 0.25, b.zoom, k) + 0.25 * clamp01((dt - 2.6) / 14),
+      pitch: lerp(a.pitch ?? 0, b.pitch ?? 0, k),
+      bearing: lerp(a.bearing ?? 0, b.bearing ?? 0, k) + 3 * clamp01(dt / 18),
+      padding: { top: 20, right: 40, bottom: 220, left: 660 },
+    });
+    const draw = ease((dt - 1.8) / 4);
+    const partial = (pts: Array<[number, number]>) => {
+      const x = draw * (pts.length - 1);
+      const n = Math.floor(x);
+      const out = pts.slice(0, n + 1);
+      if (n < pts.length - 1) {
+        const f = x - n;
+        out.push([lerp(pts[n][0], pts[n + 1][0], f), lerp(pts[n][1], pts[n + 1][1], f)]);
+      }
+      return out;
+    };
+    const lines = (list: Array<{ color: string; pts: Array<[number, number]> }>) => ({
+      type: 'FeatureCollection' as const,
+      features: draw <= 0 ? [] : list.map((l) => ({
+        type: 'Feature' as const,
+        properties: { color: l.color },
+        geometry: { type: 'LineString' as const, coordinates: partial(l.pts) },
+      })),
+    });
+    (map.getSource('atlas-route') as GeoJSONSource | undefined)?.setData(
+      lines(ev.route && ev.route.length > 1 ? [{ color: ev.accent, pts: ev.route }] : [])
+    );
+    (map.getSource('atlas-arcs') as GeoJSONSource | undefined)?.setData(
+      lines((ev.arcs ?? []).map((arc) => ({ color: arc.color ?? ev.accent, pts: buildArcCoords(ev.coord, arc.to) })))
+    );
+  };
+
+  const applyEventToMap = (map: maplibregl.Map, ev: TimelineEvent, allEvents: TimelineEvent[]) => {
     // Update pulsing beacon
     if (markerRef.current && markerElRef.current) {
       markerRef.current.setLngLat(ev.coord);
       const label = ev.pinLabel
-        ? `<span style="position:absolute;left:18px;top:50%;transform:translateY(-50%);white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:0.12em;color:#fff;background:rgba(5,7,13,0.82);border:1px solid ${ev.accent}88;padding:2px 7px;border-radius:6px;box-shadow:0 0 12px ${ev.accent}44;">${ev.pinLabel}</span>`
+        ? `<span style="position:absolute;left:18px;top:50%;transform:translateY(-50%);white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;letter-spacing:0.12em;color:#fff;background:rgba(5,7,13,0.82);border:1px solid ${ev.accent}88;padding:2px 7px;border-radius:6px;box-shadow:0 0 12px ${ev.accent}44;">${ev.pinLabel}</span>`
         : '';
       markerElRef.current.innerHTML = `
         <span class="atlas-pulse-ring" style="position:absolute;left:50%;top:50%;width:22px;height:22px;border-radius:9999px;background:${ev.accent};"></span>
@@ -68,40 +109,8 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
       `;
     }
 
-    // Update arcs + render labeled endpoint dots for every arc destination!
-    const arcSource = map.getSource('atlas-arcs') as GeoJSONSource | undefined;
-    if (arcSource) {
-      const arcFeatures = (ev.arcs ?? []).map((arc) => ({
-        type: 'Feature' as const,
-        properties: { color: arc.color ?? ev.accent },
-        geometry: {
-          type: 'LineString' as const,
-          coordinates: buildArcCoords(ev.coord, arc.to),
-        },
-      }));
-      arcSource.setData({ type: 'FeatureCollection', features: arcFeatures });
-    }
-
     // Update cumulative corridor route + station nodes (snap exact route vertices & named stops!)
-    const routeSource = map.getSource('atlas-route') as GeoJSONSource | undefined;
     const nodesSource = map.getSource('atlas-nodes') as GeoJSONSource | undefined;
-    if (routeSource) {
-      const routeFeatures =
-        ev.route && ev.route.length >= 2
-          ? [
-              {
-                type: 'Feature' as const,
-                properties: { color: ev.accent },
-                geometry: {
-                  type: 'LineString' as const,
-                  coordinates: ev.route,
-                },
-              },
-            ]
-          : [];
-      routeSource.setData({ type: 'FeatureCollection', features: routeFeatures });
-    }
-
     // Clear previous HTML stop/arc labels so endpoints are razor-sharp & always connected!
     for (const m of stopMarkersRef.current) m.remove();
     stopMarkersRef.current = [];
@@ -112,7 +121,7 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
       const el = document.createElement('div');
       el.className = 'pointer-events-none flex items-center gap-1.5';
       const lblHtml = arc.label
-        ? `<span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;letter-spacing:0.06em;color:#e2e8f0;background:rgba(5,7,13,0.82);border:1px solid ${arcColor}66;padding:1px 6px;border-radius:5px;white-space:nowrap;">${arc.label}</span>`
+        ? `<span style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;letter-spacing:0.06em;color:#e2e8f0;background:rgba(5,7,13,0.82);border:1px solid ${arcColor}66;padding:1px 6px;border-radius:5px;white-space:nowrap;">${arc.label}</span>`
         : '';
       el.innerHTML = `<span style="width:8px;height:8px;border-radius:9999px;background:#fff;border:2px solid ${arcColor};box-shadow:0 0 10px ${arcColor};display:inline-block;"></span>${lblHtml}`;
       const m = new maplibregl.Marker({ element: el, anchor: 'left', offset: [-4, 0] })
@@ -144,7 +153,7 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
           if (lbl && !isActiveCoord) {
             const el = document.createElement('div');
             el.className = 'pointer-events-none flex items-center gap-1.5';
-            el.innerHTML = `<span style="width:${isEndpoint ? 10 : 7}px;height:${isEndpoint ? 10 : 7}px;border-radius:9999px;background:#fff;border:2px solid ${ev.accent};box-shadow:0 0 12px ${ev.accent};display:inline-block;"></span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:0.06em;color:#f8fafc;background:rgba(5,7,13,0.78);border:1px solid ${ev.accent}55;padding:1px 6px;border-radius:5px;white-space:nowrap;">${lbl}</span>`;
+            el.innerHTML = `<span style="width:${isEndpoint ? 10 : 7}px;height:${isEndpoint ? 10 : 7}px;border-radius:9999px;background:#fff;border:2px solid ${ev.accent};box-shadow:0 0 12px ${ev.accent};display:inline-block;"></span><span style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;letter-spacing:0.06em;color:#f8fafc;background:rgba(5,7,13,0.78);border:1px solid ${ev.accent}55;padding:1px 6px;border-radius:5px;white-space:nowrap;">${lbl}</span>`;
             const m = new maplibregl.Marker({ element: el, anchor: 'left', offset: [-5, 0] })
               .setLngLat(pt)
               .addTo(map);
@@ -169,27 +178,7 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
       nodesSource.setData({ type: 'FeatureCollection', features });
     }
 
-    // Camera transition
-    const isNarrow = containerRef.current ? containerRef.current.clientWidth < 700 : false;
-    const camOpts = {
-      center: ev.camera.center,
-      zoom: isNarrow ? Math.max(0.8, ev.camera.zoom - 0.65) : ev.camera.zoom,
-      pitch: isNarrow ? Math.min(25, ev.camera.pitch ?? 15) : ev.camera.pitch ?? 20,
-      bearing: ev.camera.bearing ?? 0,
-      padding: isNarrow
-        ? { top: 220, right: 20, bottom: 130, left: 20 }
-        : { top: 20, right: 40, bottom: 90, left: episode.mode === 'globe' ? 160 : 200 },
-    };
-    if (instant) {
-      map.jumpTo(camOpts);
-    } else {
-      map.flyTo({
-        ...camOpts,
-        duration: 1850,
-        essential: true,
-        curve: 1.25,
-      });
-    }
+    animateMap(map, ev, timeRef.current);
   };
 
   useEffect(() => {
@@ -394,11 +383,11 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
           const cel = document.createElement('div');
           cel.className = 'pointer-events-none select-none';
           if (cl.kind === 'ocean') {
-            cel.innerHTML = `<span style="font-family:'Inter',sans-serif;font-size:10px;font-weight:500;font-style:italic;letter-spacing:0.22em;color:rgba(148,163,184,0.38);text-transform:uppercase;white-space:nowrap;">${cl.name}</span>`;
+            cel.innerHTML = `<span style="font-family:'Inter',sans-serif;font-size:28px;font-weight:500;font-style:italic;letter-spacing:0.22em;color:rgba(148,163,184,0.38);text-transform:uppercase;white-space:nowrap;">${cl.name}</span>`;
           } else if (cl.kind === 'country') {
-            cel.innerHTML = `<span style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.24em;color:rgba(226,232,240,0.42);text-transform:uppercase;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,0.9);">${cl.name}</span>`;
+            cel.innerHTML = `<span style="font-family:'Inter',sans-serif;font-size:28px;font-weight:700;letter-spacing:0.24em;color:rgba(226,232,240,0.42);text-transform:uppercase;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,0.9);">${cl.name}</span>`;
           } else {
-            cel.innerHTML = `<span style="font-family:'Inter',sans-serif;font-size:9.5px;font-weight:600;letter-spacing:0.1em;color:rgba(203,213,225,0.52);white-space:nowrap;text-shadow:0 1px 5px rgba(0,0,0,0.95);">${cl.name}</span>`;
+            cel.innerHTML = `<span style="font-family:'Inter',sans-serif;font-size:28px;font-weight:600;letter-spacing:0.1em;color:rgba(203,213,225,0.52);white-space:nowrap;text-shadow:0 1px 5px rgba(0,0,0,0.95);">${cl.name}</span>`;
           }
           const cm = new maplibregl.Marker({ element: cel, anchor: 'center' })
             .setLngLat(cl.coord)
@@ -409,7 +398,7 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
 
       styleReadyRef.current = true;
       // Immediately apply whatever event is active right now (handles ?capture seek before style loaded!)
-      applyEventToMap(map, activeEventRef.current, episode.events, instantCameraRef.current);
+      applyEventToMap(map, activeEventRef.current, episode.events);
       onMapReady?.(map);
     });
 
@@ -442,19 +431,25 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [episode.id, episode.mode]);
 
-  // Sync camera, arcs, route, nodes, and beacon whenever activeEvent changes
+  // Labels and beacon change per beat; camera and line drawing change every frame
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !styleReadyRef.current) return;
-    applyEventToMap(map, activeEvent, episode.events, instantCamera);
+    applyEventToMap(map, activeEvent, episode.events);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeEvent, episode.events, instantCamera]);
+  }, [activeEvent, episode.events]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (map && styleReadyRef.current) animateMap(map, activeEvent, currentTime);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentTime]);
 
   return (
     <div className="relative h-full w-full bg-[#03050a]">
       <div ref={containerRef} className="h-full w-full" />
       <div className="atlas-vignette pointer-events-none absolute inset-0 z-10" />
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[340px] bg-gradient-to-r from-[#03050a]/88 via-[#03050a]/42 to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[760px] bg-gradient-to-r from-[#07111f] via-[#07111f]/85 to-transparent" />
     </div>
   );
 };

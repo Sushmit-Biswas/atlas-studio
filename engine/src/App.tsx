@@ -13,6 +13,7 @@ declare global {
     __ATLAS_SEEK__?: (timeSec: number) => Promise<void>;
     __ATLAS_SET_EPISODE__?: (id: string) => void;
     __ATLAS_DURATION__?: number;
+    __ATLAS_EVENTS__?: Array<{ time: number; sceneKind?: string }>;
   }
 }
 
@@ -87,6 +88,8 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     window.__ATLAS_DURATION__ = episode.durationSec;
+    window.__ATLAS_EVENTS__ = episode.events.map((e) => ({ time: e.time, sceneKind: e.sceneKind }));
+    if (captureMode) document.documentElement.classList.add('atlas-capture');
     window.__ATLAS_SET_EPISODE__ = (id: string) => {
       if (EPISODES.some((e) => e.id === id)) {
         setEpisodeId(id);
@@ -97,10 +100,17 @@ export const App: React.FC = () => {
       setIsPlaying(false);
       setCurrentTime(Math.max(0, Math.min(episode.durationSec, timeSec)));
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      // Freeze CSS animations at the matching moment of the current beat
+      const start = episode.events.reduce((s, e) => (timeSec >= e.time ? e.time : s), 0);
+      for (const a of document.getAnimations()) {
+        a.pause();
+        a.currentTime = (timeSec - start) * 1000;
+      }
       const map = mapRef.current;
       if (map && episode.mode !== 'scale') {
+        map.triggerRepaint();
         await new Promise<void>((resolve) => {
-          if (!map.isMoving() && map.areTilesLoaded()) {
+          if (map.loaded() && map.areTilesLoaded()) {
             resolve();
             return;
           }
@@ -116,7 +126,18 @@ export const App: React.FC = () => {
     if (episode.mode === 'scale') {
       window.__ATLAS_READY__ = true;
     }
-  }, [episode]);
+  }, [episode, captureMode]);
+
+  // The video is always composed at 1920x1080 and scaled to fit, so preview matches export
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const [fitScale, setFitScale] = useState(1);
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver(() => setFitScale(Math.min(el.clientWidth / 1920, el.clientHeight / 1080)));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const handleSelectEpisode = (id: string) => {
     setEpisodeId(id);
@@ -132,35 +153,31 @@ export const App: React.FC = () => {
     if (next) audioRef.current?.playSfx('pulse');
   };
 
-  const frameStyle = captureMode
-    ? 'h-full w-full'
-    : aspect === '16:9'
-      ? 'h-full w-full'
-      : 'aspect-[9/16] h-full max-w-full rounded-2xl border border-white/15 shadow-[0_0_80px_rgba(0,0,0,0.9)] overflow-hidden';
-
   return (
     <div className="flex h-screen w-screen flex-col overflow-hidden bg-[#020307]">
       {/* Pure Video Canvas — Studio buttons NEVER overlap the frame! */}
-      <div className={`relative flex min-h-0 flex-1 items-center justify-center ${captureMode ? '' : 'p-0 sm:p-2'}`}>
-        <div className={`relative overflow-hidden bg-[#05070d] ${frameStyle}`}>
+      <div ref={stageRef} className="relative min-h-0 flex-1 overflow-hidden">
+        <div
+          className="absolute top-1/2 left-1/2 h-[1080px] w-[1920px] overflow-hidden bg-[#07111f]"
+          style={{ transform: `translate(-50%, -50%) scale(${fitScale})` }}
+        >
           {episode.mode === 'scale' ? (
-            <ScaleStage episode={episode} activeEvent={activeEvent} aspect={aspect} />
+            <ScaleStage episode={episode} activeEvent={activeEvent} aspect="16:9" currentTime={currentTime} />
           ) : (
             <GlobeMapStage
               episode={episode}
               activeEvent={activeEvent}
-              instantCamera={captureMode}
+              currentTime={currentTime}
               onMapReady={handleMapReady}
             />
           )}
 
-          <HudOverlay episode={episode} activeEvent={activeEvent} aspect={aspect} />
+          <HudOverlay episode={episode} activeEvent={activeEvent} currentTime={currentTime} />
 
-          <VideoTimelineRail
-            episode={episode}
-            currentTime={currentTime}
-            onSeek={(t) => setCurrentTime(t)}
-          />
+          {/* The exported video has no burned-in scrubber: YouTube already shows one */}
+          {!captureMode && (
+            <VideoTimelineRail episode={episode} currentTime={currentTime} onSeek={(t) => setCurrentTime(t)} />
+          )}
         </div>
       </div>
 

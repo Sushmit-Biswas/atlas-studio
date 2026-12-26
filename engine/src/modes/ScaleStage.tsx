@@ -1,10 +1,20 @@
 import React from 'react';
 import type { Episode, TimelineEvent, TowerSilhouette } from '../types';
+import { clamp01, ease, lerp } from '../anim';
+
+/** viewBox width / height, so zoomed-in silhouettes keep true proportions */
+const RATIO: Record<TowerSilhouette, number> = {
+  'qutub-minar': 40 / 73, 'taj-mahal': 90 / 73, 'statue-of-unity': 80 / 182, 'eiffel-tower': 120 / 330,
+  'empire-state': 100 / 443, 'petronas-towers': 110 / 452, 'one-wtc': 100 / 541, 'lotte-world-tower': 90 / 555,
+  'shanghai-tower': 100 / 632, 'merdeka-118': 110 / 679, 'burj-azizi': 100 / 725, 'burj-khalifa': 120 / 828,
+  'jeddah-tower': 110 / 502, 'jeddah-wireframe': 130 / 1000,
+};
 
 interface ScaleStageProps {
   episode: Episode;
   activeEvent: TimelineEvent;
   aspect?: '16:9' | '9:16';
+  currentTime: number;
 }
 
 /**
@@ -234,9 +244,22 @@ export const ScaleStage: React.FC<ScaleStageProps> = ({
   episode,
   activeEvent,
   aspect = '16:9',
+  currentTime,
 }) => {
   const items = episode.scaleItems ?? [];
-  const maxHeight = 1000;
+  // Each landmark enters when its beat starts; the view zooms out to fit what has been revealed.
+  const beats = episode.events.filter((e) => e.scaleHighlightId);
+  const startOf = (id: string) => beats.find((e) => e.scaleHighlightId === id)?.time ?? Infinity;
+  const fit = (t: number) => {
+    const shown = items.filter((i) => startOf(i.id) <= t).map((i) => i.heightMeters);
+    return Math.min(1080, Math.max(100, Math.max(0, ...shown) * 1.3));
+  };
+  const last = [...beats].reverse().find((e) => e.time <= currentTime);
+  const maxHeight = last
+    ? lerp(fit(last.time - 0.01), fit(last.time), ease((currentTime - last.time) / 1.8))
+    : 100;
+  const step = maxHeight > 600 ? 200 : maxHeight > 300 ? 100 : maxHeight > 150 ? 50 : 25;
+  const lines = Array.from({ length: Math.floor(maxHeight / step) }, (_, i) => (i + 1) * step);
   const activeId = activeEvent.scaleHighlightId;
   const isVertical = aspect === '9:16';
 
@@ -245,7 +268,7 @@ export const ScaleStage: React.FC<ScaleStageProps> = ({
       className={`relative flex h-full w-full items-end overflow-hidden bg-gradient-to-b from-[#02050c] via-[#060d1e] to-[#0a1428] ${
         isVertical
           ? 'justify-center px-3 pt-64 pb-56'
-          : 'justify-end px-6 pt-36 pb-56 md:pr-10 md:pl-[400px]'
+          : 'justify-end pl-[680px] pr-[70px] pt-[150px] pb-[290px]'
       }`}
     >
       {/* Subtle blueprint star/grid background removing dead blackness */}
@@ -266,7 +289,7 @@ export const ScaleStage: React.FC<ScaleStageProps> = ({
       >
         {/* Horizontal elevation gridlines */}
         <div className="pointer-events-none absolute inset-0">
-          {[200, 400, 600, 800, 1000].map((m) => {
+          {lines.map((m) => {
             const bottomPct = (m / maxHeight) * 100;
             const isKm = m === 1000;
             return (
@@ -278,27 +301,29 @@ export const ScaleStage: React.FC<ScaleStageProps> = ({
                 style={{ bottom: `${bottomPct}%` }}
               >
                 <span
-                  className={`font-mono-num absolute -top-5 left-0 text-[12px] font-bold tracking-wider ${
+                  className={`display absolute -top-8 left-0 text-[28px] ${
                     isKm ? 'text-amber-300' : 'text-white/60'
                   }`}
                 >
-                  {isKm ? '1,000 m · 1 KM BARRIER' : `${m} m`}
+                  {isKm ? '1,000 m' : `${m} m`}
                 </span>
               </div>
             );
           })}
         </div>
 
-        {items.map((item) => {
+        {items.filter((i) => startOf(i.id) <= currentTime).map((item) => {
           const isActive = item.id === activeId;
-          const hPct = (item.heightMeters / maxHeight) * 100;
+          const rise = ease((currentTime - startOf(item.id)) / 1.6);
+          const hPct = (item.heightMeters / maxHeight) * 100 * rise;
           return (
-            <div key={item.id} className="relative z-10 flex h-full flex-1 flex-col items-center justify-end">
+            <div key={item.id} className="relative z-10 flex h-full min-w-0 flex-col items-center justify-end" style={{ flex: `${clamp01(rise * 1.5) || 0.001} 1 0%` }}>
               {/* Architectural silhouette scaled to exact real-world proportion */}
               <div
-                className="relative flex w-full max-w-[76px] items-end justify-center transition-all duration-500"
+                className="relative flex shrink-0 items-end justify-center"
                 style={{
                   height: `${hPct}%`,
+                  aspectRatio: RATIO[item.silhouette],
                   filter: isActive ? `drop-shadow(0 0 24px ${item.accent}cc)` : 'none',
                   transform: isActive ? 'scale(1.06)' : 'scale(1)',
                   transformOrigin: 'bottom center',
@@ -306,37 +331,20 @@ export const ScaleStage: React.FC<ScaleStageProps> = ({
               >
                 <TowerSvg kind={item.silhouette} accent={item.accent} isActive={isActive} />
 
-                {/* Height label directly above peak (bigger, sharper!) */}
+                {/* The HUD already names the active tower, so the chart carries only height and name */}
                 <div
-                  className={`font-mono-num absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap font-bold transition-all duration-300 ${
-                    isVertical ? 'text-[7px]' : isActive ? 'text-[13px] text-white' : 'text-[11px] text-white/70'
-                  }`}
+                  className="display absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap"
+                  style={{ fontSize: isActive ? 40 : 28, color: isActive ? '#fff' : '#b8c7da' }}
                 >
-                  {isActive ? `${item.heightMeters} m` : isVertical ? '' : `${item.heightMeters}`}
+                  {item.heightMeters}
                 </div>
-                {isActive && !isVertical && (
-                  <div className="absolute -top-13 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-white px-2.5 py-0.5 text-[10px] font-extrabold tracking-wider text-[#05070d] uppercase shadow-lg">
-                    {item.status}
-                  </div>
-                )}
               </div>
 
-              {/* Clean larger label anchored strictly BELOW baseline, well ABOVE caption box! */}
-              <div className={`absolute top-full mt-2.5 text-center ${isVertical ? 'w-12' : 'w-22'}`}>
-                <div
-                  className={`${
-                    isVertical ? 'text-[7px]' : 'text-[11px]'
-                  } leading-tight font-bold transition-colors ${
-                    isActive ? 'text-white' : 'text-white/80'
-                  }`}
-                >
-                  {item.shortName}
-                </div>
-                {!isVertical && (
-                  <div className="font-mono-num mt-0.5 text-[9.5px] font-semibold text-white/55">
-                    {item.year}
-                  </div>
-                )}
+              <div
+                className="display absolute top-full left-1/2 -translate-x-1/2 whitespace-nowrap"
+                style={{ fontSize: 28, marginTop: items.indexOf(item) % 2 ? 46 : 12, color: isActive ? '#ffb000' : '#f2eee3' }}
+              >
+                {item.shortName}
               </div>
             </div>
           );

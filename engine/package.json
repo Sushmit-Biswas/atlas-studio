@@ -9,6 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource/archivo": "^6.0.0",
+    "@fontsource/big-shoulders-display": "^6.0.0",
     "d3-geo": "^3.1.1",
     "lucide-react": "^0.511.0",
     "maplibre-gl": "^5.6.0",
