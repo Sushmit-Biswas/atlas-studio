@@ -51,7 +51,10 @@
 - **Fixed caption hiding tower labels & tiny text:** Lifted `ScaleStage` baseline (`pb-48`, `pt-36`, `h-[84%]`), raised caption font to large readable `19px` semibold on high-contrast dark card, bumped tower names/heights/gridlines/HUD stats/photo captions for comfortable phone & desktop viewing.
 
 ## 5. Exact Open Next Steps
-1. Re-export **`EP05-Race-to-1000m-FULL-3m30s-1080p.mp4`** with the Dec 25 visual fixes (once verified).
-2. Upgrade **EP 02 (`India’s Transport Map Transformed`)** and **EP 01 (`2026’s Reusable Rocket Shock`)** to the **full 3–5 min Hook → Chapters → Uncropped Photos → Outro + Score** format (and replace schematic routes with real OpenStreetMap GeoJSON polylines where desired).
-3. Add **user's own voiceover** (when available next week) or local `kokoro-onnx` (Apache 2.0) narration for YPP safety.
-4. Build next high-value blue-ocean episodes: **Cricket Road to 2027**, **TT & Badminton 2026 World Map**, **AI Gigawatt Campuses + Dholera Fab**.
+1. **Dec 26, 2026 (`atlas-v2-redesign-r2`):** Redesigned video layout, animated exporter, EP02 rebuilt to 5:30.
+   - Full EP 05 v2 MP4 exported & pushed (`output/05-race-to-1000m-animated.mp4`, 32.29 MB, 1080p, 30 fps, 6,300 frames).
+   - 3/8 EP 02 Wikipedia/Commons photos fetched & verified (`pamban-bridge.jpg`, `mumbai-metro3.jpg`, `namo-bharat.jpg`); 5 skipped by Wikimedia (`vizhinjam`, `chenab-bridge`, `sonamarg-tunnel`, `zojila`, `expressway`) and hidden cleanly on error.
+2. Export full **EP 02 (`02-india-mega-transport-2026`, 5:30)** and optionally fetch remaining 5 photos manually if Wikimedia blocks automated downloads.
+3. Upgrade **EP 01 (`2026’s Reusable Rocket Shock`)** to the full 3–5 min format.
+4. Add **user's own voiceover** (when available next week) or local `kokoro-onnx` (Apache 2.0) narration for YPP safety.
+5. Build next high-value blue-ocean episodes: **Cricket Road to 2027**, **TT & Badminton 2026 World Map**, **AI Gigawatt Campuses + Dholera Fab**.
