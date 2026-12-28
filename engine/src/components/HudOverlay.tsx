@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Episode, TimelineEvent } from '../types';
 import { SceneCardOverlay } from './SceneCards';
+import { ease } from '../anim';
 
 interface HudOverlayProps { episode: Episode; activeEvent: TimelineEvent; currentTime: number }
 
@@ -9,6 +10,10 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({ episode, activeEvent: ev
   if (ev.sceneKind && ev.sceneKind !== 'data') {
     return <SceneCardOverlay episode={episode} event={ev} currentTime={currentTime} />;
   }
+  const isMap = episode.mode !== 'scale';
+  const showMapPhoto = isMap && Boolean(ev.mediaSrc);
+  const photoIn = ease((currentTime - ev.time) / 0.65);
+
   return (
     <div className="hud">
       <div key={ev.id} className="hud-column atlas-caption-in">
@@ -18,7 +23,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({ episode, activeEvent: ev
           className="display hud-value"
           style={{
             color: ev.accent,
-            fontSize: ev.heroValue.length > 10 ? 102 : ev.heroValue.length > 7 ? 136 : 180,
+            fontSize: ev.heroValue.length > 10 ? 102 : ev.heroValue.length > 6 ? 136 : 180,
           }}
         >
           {ev.heroValue}
@@ -27,26 +32,43 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({ episode, activeEvent: ev
         <div className="hud-stats">
           {ev.stats.map((s) => (
             <div key={s.label}>
-              <div className="display hud-stat-value">{s.value}</div>
+              <div
+                className="display hud-stat-value"
+                style={s.value.length > 9 ? { fontSize: 40 } : undefined}
+              >
+                {s.value}
+              </div>
               <div className="hud-stat-label">{s.label}</div>
             </div>
           ))}
         </div>
-        {ev.mediaSrc && (
+        {!isMap && ev.mediaSrc && (
           <figure className="hud-photo">
-            <img
-              src={ev.mediaSrc}
-              alt=""
-              onError={(e) => e.currentTarget.parentElement?.setAttribute('hidden', '')}
-            />
+            <img src={ev.mediaSrc} alt={ev.mediaCaption ?? ev.title} />
             {ev.mediaCaption && <figcaption>{ev.mediaCaption}</figcaption>}
           </figure>
         )}
       </div>
+
+      {showMapPhoto && ev.mediaSrc && (
+        <figure
+          key={`p-${ev.id}`}
+          className="map-photo"
+          style={{
+            opacity: photoIn,
+            transform: `translateY(${(1 - photoIn) * 26}px)`,
+            borderColor: `${ev.accent}88`,
+          }}
+        >
+          <img src={ev.mediaSrc} alt={ev.mediaCaption ?? ev.title} />
+          {ev.mediaCaption && <figcaption>{ev.mediaCaption}</figcaption>}
+        </figure>
+      )}
+
       <p key={`c-${ev.id}`} className="hud-caption atlas-caption-in" style={{ borderColor: ev.accent }}>
         {ev.caption}
       </p>
-      {episode.mode !== 'scale' && <div className="hud-credit">© OpenStreetMap · OpenFreeMap · DataMeet</div>}
+      {isMap && <div className="hud-credit">© OpenStreetMap · OpenFreeMap · DataMeet</div>}
     </div>
   );
 };

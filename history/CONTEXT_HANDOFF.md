@@ -51,10 +51,14 @@
 - **Fixed caption hiding tower labels & tiny text:** Lifted `ScaleStage` baseline (`pb-48`, `pt-36`, `h-[84%]`), raised caption font to large readable `19px` semibold on high-contrast dark card, bumped tower names/heights/gridlines/HUD stats/photo captions for comfortable phone & desktop viewing.
 
 ## 5. Exact Open Next Steps
-1. **Dec 26, 2026 (`atlas-v2-redesign-r2`):** Redesigned video layout, animated exporter, EP02 rebuilt to 5:30.
-   - Full EP 05 v2 MP4 exported & pushed (`output/05-race-to-1000m-animated.mp4`, 32.29 MB, 1080p, 30 fps, 6,300 frames).
-   - 3/8 EP 02 Wikipedia/Commons photos fetched & verified (`pamban-bridge.jpg`, `mumbai-metro3.jpg`, `namo-bharat.jpg`); 5 skipped by Wikimedia (`vizhinjam`, `chenab-bridge`, `sonamarg-tunnel`, `zojila`, `expressway`) and hidden cleanly on error.
-2. Export full **EP 02 (`02-india-mega-transport-2026`, 5:30)** and optionally fetch remaining 5 photos manually if Wikimedia blocks automated downloads.
-3. Upgrade **EP 01 (`2026’s Reusable Rocket Shock`)** to the full 3–5 min format.
-4. Add **user's own voiceover** (when available next week) or local `kokoro-onnx` (Apache 2.0) narration for YPP safety.
-5. Build next high-value blue-ocean episodes: **Cricket Road to 2027**, **TT & Badminton 2026 World Map**, **AI Gigawatt Campuses + Dholera Fab**.
+1. **Dec 28, 2026 (`D15` — v3 Fact-Check, Credits & Map Layout):**
+   - All **30/30** media files in `engine/public/media/` are credited in `CREDITS.md` (0 missing) and exist on disk (0 broken refs in `episodes.ts`, 0 em-dashes).
+   - 8 unverified/synthetic files removed (`nmia-airport.jpg`, `skyroot-vikram.jpg`, `starship-flight.jpg`, `dubai-skyline.jpg`, `burj-khalifa.jpg`, `lotte-world-tower.jpg`, `shanghai-tower.jpg`, `zojila.jpg`); `one-wtc.jpg` replaced with real Commons photo.
+   - EP 01 updated to Dec 27, 2026 tally (`307` attempts, `USA 150`, `China 99`, `Russia 19`, `India 4`, `PSLV-C62` failed) + `episodes/01-every-rocket-launch-2026/SOURCES.md`.
+   - EP 03 extended to `194s` with Nepal/Namibia/Jersey qualifier beats (`episodes/03-crickets-road-to-2027/SOURCES.md`).
+   - Map/globe episodes now show a large animated right-side `.map-photo` panel, glowing traveling route tip (`atlas-head`), and horizontal+vertical `declutter()` label avoidance.
+2. **Double-check GitHub visibility:** Verify `Sushmit-Biswas/atlas-studio` is set to **Private** (since `history/transcript-full.jsonl` is tracked).
+3. Export full 1080p MP4s of **EP 05** (suggested #1 upload), **EP 02**, **EP 03**, and **EP 01** using `scripts/export-animated.mjs`.
+4. Add **vertical 9:16 export** for Shorts (still open).
+5. Add **user's own voiceover** (when available) or local `kokoro-onnx` (Apache 2.0) narration for YPP safety.
+6. Build next high-value blue-ocean episodes: **TT & Badminton 2026 World Map**, **AI Gigawatt Campuses + Dholera Fab**.

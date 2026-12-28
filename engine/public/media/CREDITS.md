@@ -1,15 +1,42 @@
-# Media Asset Credits (Wikimedia Commons)
+# Media Credits
 
-- `starship-launch.jpg` — File:SpaceX Starbase integration tower quick disconnect arm.jpg (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:SpaceX_Starbase_integration_tower_quick_disconnect_arm.jpg
-- `bullet-train-hsr.jpg` — File:Shinkariyado park under Tokaido Shinkansen viaduct 03.jpg (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Shinkariyado_park_under_Tokaido_Shinkansen_viaduct_03.jpg
+All listed files are local resized or cropped copies of the linked Wikimedia Commons source. Attribution is included even where the license does not require it. “Unknown” is used only where the Commons source page does not identify an author.
 
-## Wikipedia Lead Images
-- `statue-of-unity.jpg` — Wikipedia lead image for **Statue of Unity** (https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Statue_of_Unity.jpg/960px-Statue_of_Unity.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail)
-- `burj-khalifa.jpg` — Wikipedia lead image for **Burj Khalifa** (https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Burj_Khalifa_%28worlds_tallest_building%29_and_the_Dubai_skyline_%2825781049892%29.jpg/960px-Burj_Khalifa_%28worlds_tallest_building%29_and_the_Dubai_skyline_%2825781049892%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail)
-- `merdeka-118.jpg` — Wikipedia lead image for **Merdeka 118** (https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Merdeka_118_20260425_%281%29.jpg/960px-Merdeka_118_20260425_%281%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail)
-- `jeddah-tower.jpg` — Wikipedia lead image for **Jeddah Tower** (https://upload.wikimedia.org/wikipedia/commons/9/9b/Jeddah_Tower_in_November_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled)
-- `pslv-sriharikota.jpg` — Wikipedia lead image for **Polar Satellite Launch Vehicle** (https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/PSLVC62.webp/960px-PSLVC62.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail)
-- `delhi-metro.jpg` — Wikipedia lead image for **Delhi Metro** (https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/DelhiMetroYellowLine.JPG/960px-DelhiMetroYellowLine.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail)
-- `noida-airport.jpg` — Wikipedia lead image for **Noida International Airport** (https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Prime_Minister_of_Bharat%2C_Shri_Narendra_Damodardas_Modi_at_the_inauguration_ceremony_of_the_Noida_International_Airport%2C_Jewar.jpg/960px-Prime_Minister_of_Bharat%2C_Shri_Narendra_Damodardas_Modi_at_the_inauguration_ceremony_of_the_Noida_International_Airport%2C_Jewar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail)
-- `bengaluru-metro.jpg` — Wikipedia lead image for **Namma Metro** (https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Namma_metro.jpg/960px-Namma_metro.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail)
-- `wenchang-launch.jpg` — Wikipedia lead image for **Wenchang Space Launch Site** (https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Launch_of_Tianhe_Core_Module_%28Cropped%29.jpg/960px-Launch_of_Tianhe_Core_Module_%28Cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail)
+| Local file | Author / credit | License | Source |
+|---|---|---|---|
+| `baikonur-soyuz.jpg` | Bill Ingalls / NASA | Public domain | [Commons file](https://commons.wikimedia.org/wiki/File:Baikonur_Cosmodrome_Soyuz_launch_pad.jpg) |
+| `bengaluru-metro.jpg` | Fly2Blue | CC0 | [Commons file](https://commons.wikimedia.org/wiki/File:Namma_metro.jpg) |
+| `bullet-train-hsr.jpg` | 電車(新幹線)でゴー！ | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Shinkariyado_park_under_Tokaido_Shinkansen_viaduct_03.jpg) |
+| `chenab-bridge.jpg` | Konkan Railway Corporation Limited / Ministry of Railways | GODL-India | [Commons file](https://commons.wikimedia.org/wiki/File:Chenab_Rail_Bridge,_Reasi_district,_Jammu_and_Kashmir,_India.jpg) |
+| `cricket-ahmedabad.jpg` | A Cricket Premi | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Narendra_Modi_Stadium_view_from_the_gallery.jpg) |
+| `cricket-harare.jpg` | RIDHVAN SHARMA | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Harare_sports_club.jpg) |
+| `cricket-newlands.jpg` | EGilham | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Newlands_Cricket_Ground.jpg) |
+| `cricket-wanderers.jpg` | TapticInfo | CC BY 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Wanderers_Stadium_2024.jpg) |
+| `cricket-wankhede.jpg` | G patkar | CC BY-SA 3.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Wankhede_ICC_WCF.jpg) |
+| `delhi-metro.jpg` | WillaMissionary | CC0 | [Commons file](https://commons.wikimedia.org/wiki/File:DelhiMetroYellowLine.JPG) |
+| `eiffel-tower.jpg` | Benh LIEU SONG | Public domain | [Commons file](https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg) |
+| `empire-state.jpg` | Sam Valadi | Public domain | [Commons file](https://commons.wikimedia.org/wiki/File:Empire_State_Building,_New_York,_NY.jpg) |
+| `expressway.jpg` | In Transit | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Hilalpur_Toll_Plaza_(28343).jpg) |
+| `falcon9-cape.jpg` | NASA's Scientific Visualization Studio / SpaceX | CC0 | [Commons file](https://commons.wikimedia.org/wiki/File:STORIE_Launch_and_Install_on_the_Space_Station_(SVS15043_-_4~orig).jpg) |
+| `jeddah-tower.jpg` | Unknown (Commons source page) | CC0 | [Commons file](https://commons.wikimedia.org/wiki/File:Jeddah_Tower_in_November_2026.jpg) |
+| `merdeka-118.jpg` | DvTor8303 | CC0 | [Commons file](https://commons.wikimedia.org/wiki/File:Merdeka_118_20260425_(1).jpg) |
+| `mumbai-metro3.jpg` | Historical Trains | CC0 | [Commons file](https://commons.wikimedia.org/wiki/File:Metro_Line_3_Rake_at_Aarey_Metro_Station.jpg) |
+| `namo-bharat.jpg` | Ravi Dwivedi | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:RRTS_train.jpg) |
+| `noida-airport.jpg` | Prime Minister's Office / Press Information Bureau, Government of India | GODL-India | [Commons file](https://commons.wikimedia.org/wiki/File:Prime_Minister_of_Bharat,_Shri_Narendra_Damodardas_Modi_at_the_inauguration_ceremony_of_the_Noida_International_Airport,_Jewar.jpg) |
+| `one-wtc.jpg` | Oleg Yunakov | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Contemporary_architecture_reflecting_clouds_at_One_World_Trade_Center.jpg) |
+| `pamban-bridge.jpg` | Shaswat Nimesh | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Pamban_Bridge_Train_Passing.jpg) |
+| `petronas-towers.jpg` | James Kerwin | CC BY 2.0 | [Commons file](https://commons.wikimedia.org/wiki/File:The_Twins_SE_Asia_2019_(49171985716).jpg) |
+| `pslv-sriharikota.jpg` | ISRO, Department of Space, Government of India | GODL-India | [Commons file](https://commons.wikimedia.org/wiki/File:PSLVC62.webp) |
+| `qutub-minar.jpg` | Wasir kasab | CC BY 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Qutb_Minar_2022.jpg) |
+| `sonamarg-tunnel.jpg` | Alpha beetain | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:West_Portal_-_Z_Morh.png) |
+| `starship-launch.jpg` | Jenny Hautmann | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:SpaceX_Starbase_integration_tower_quick_disconnect_arm.jpg) |
+| `statue-of-unity.jpg` | Snehrashmi | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Statue_of_Unity.jpg) |
+| `taj-mahal.jpg` | Yann Forget; edited by Jim Carter | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Taj_Mahal_(Edited).jpeg) |
+| `vizhinjam.jpg` | Giridharseeman | CC0 | [Commons file](https://commons.wikimedia.org/wiki/File:MSC_IRINA_TRIVANDRUM_PORT_HD.jpg) |
+| `wenchang-launch.jpg` | China News Service | CC BY 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Launch_of_Tianhe_Core_Module_(Cropped).jpg) |
+
+The separately licensed GODL-India entries may be reused under the linked license terms; include the stated attribution and do not imply government endorsement. CC BY and CC BY-SA assets require attribution and, for adaptations, the applicable share-alike terms. Public-domain and CC0 assets are credited here for traceability.
+
+## Removed from use
+
+Unverified synthetic artwork and photos with unresolved provenance or material commercial-use concerns were removed instead of being represented as documentary photographs: `nmia-airport.jpg`, `skyroot-vikram.jpg`, `starship-flight.jpg`, `dubai-skyline.jpg`, `burj-khalifa.jpg`, `lotte-world-tower.jpg`, `shanghai-tower.jpg`, and `zojila.jpg`.

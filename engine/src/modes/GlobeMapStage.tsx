@@ -54,7 +54,7 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
   activeEventRef.current = activeEvent;
   timeRef.current = currentTime;
 
-  /** Camera glide, slow push-in, and routes/arcs drawing on, all derived from the clock */
+  /** Camera glide, slow push-in, routes/arcs drawing on, traveling route tip, and label decluttering */
   const animateMap = (map: maplibregl.Map, ev: TimelineEvent, t: number) => {
     const prev = episode.events[episode.events.indexOf(ev) - 1] ?? ev;
     const prevDur = Math.max(0, ev.time - prev.time);
@@ -64,12 +64,13 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
     const b = ev.camera;
     const prevEndZoom = a.zoom + 0.25 * clamp01((prevDur - 2.6) / 14);
     const prevEndBearing = (a.bearing ?? 0) + 3 * clamp01(prevDur / 18);
+    const hasPhoto = Boolean(ev.mediaSrc);
     map.jumpTo({
       center: [lerp(a.center[0], b.center[0], k), lerp(a.center[1], b.center[1], k)],
-      zoom: lerp(prevEndZoom, b.zoom, k) + 0.25 * clamp01((dt - 2.6) / 14),
+      zoom: lerp(prevEndZoom, b.zoom, k) + 0.25 * clamp01((dt - 2.6) / 14) - (hasPhoto ? 0.35 : 0),
       pitch: lerp(a.pitch ?? 0, b.pitch ?? 0, k),
       bearing: lerp(prevEndBearing, b.bearing ?? 0, k) + 3 * clamp01(dt / 18),
-      padding: { top: 20, right: 40, bottom: 220, left: 660 },
+      padding: { top: 20, right: hasPhoto ? 780 : 40, bottom: 220, left: 660 },
     });
     const draw = ease((dt - 0.8) / 2.8);
     const partial = (pts: Array<[number, number]>) => {
@@ -82,13 +83,20 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
       }
       return out;
     };
+    const headPts: Array<{ color: string; coord: [number, number] }> = [];
     const lines = (list: Array<{ color: string; pts: Array<[number, number]> }>) => ({
       type: 'FeatureCollection' as const,
-      features: draw <= 0 ? [] : list.map((l) => ({
-        type: 'Feature' as const,
-        properties: { color: l.color },
-        geometry: { type: 'LineString' as const, coordinates: partial(l.pts) },
-      })),
+      features: draw <= 0 ? [] : list.map((l) => {
+        const seg = partial(l.pts);
+        if (draw < 0.995 && seg.length > 0) {
+          headPts.push({ color: l.color, coord: seg[seg.length - 1] });
+        }
+        return {
+          type: 'Feature' as const,
+          properties: { color: l.color },
+          geometry: { type: 'LineString' as const, coordinates: seg },
+        };
+      }),
     });
     (map.getSource('atlas-route') as GeoJSONSource | undefined)?.setData(
       lines(ev.route && ev.route.length > 1 ? [{ color: ev.accent, pts: ev.route }] : [])
@@ -96,6 +104,54 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
     (map.getSource('atlas-arcs') as GeoJSONSource | undefined)?.setData(
       lines((ev.arcs ?? []).map((arc) => ({ color: arc.color ?? ev.accent, pts: buildArcCoords(ev.coord, arc.to) })))
     );
+    (map.getSource('atlas-head') as GeoJSONSource | undefined)?.setData({
+      type: 'FeatureCollection',
+      features: headPts.map((h) => ({
+        type: 'Feature' as const,
+        properties: { color: h.color },
+        geometry: { type: 'Point' as const, coordinates: h.coord },
+      })),
+    });
+
+    // Nudge overlapping map labels apart so dense clusters stay legible and clear of .map-photo
+    const stage = containerRef.current;
+    if (stage) {
+      const spans = Array.from(stage.querySelectorAll<HTMLElement>('.maplibregl-marker span[style*="font-size"]'));
+      for (const s of spans) {
+        s.style.translate = '0px 0px';
+      }
+      const placed: DOMRect[] = [];
+      const photoEl = stage.closest('.relative')?.parentElement?.querySelector<HTMLElement>('.map-photo');
+      const photoRect = photoEl ? photoEl.getBoundingClientRect() : null;
+      if (photoRect) placed.push(photoRect);
+      for (const s of spans) {
+        if (!s.textContent?.trim()) continue;
+        let rect = s.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) continue;
+        let dx = 0;
+        let dy = 0;
+        // Pull left if a pin label pokes underneath the right-side photo panel
+        if (photoRect && rect.right > photoRect.left - 12 && rect.top < photoRect.bottom + 8 && rect.bottom > photoRect.top - 8) {
+          dx = -(rect.right - (photoRect.left - 16));
+          s.style.translate = `${dx}px ${dy}px`;
+          rect = s.getBoundingClientRect();
+        }
+        for (let attempt = 0; attempt < 6; attempt++) {
+          const hit = placed.find(
+            (p) =>
+              rect.left < p.right + 6 &&
+              rect.right > p.left - 6 &&
+              rect.top < p.bottom + 4 &&
+              rect.bottom > p.top - 4
+          );
+          if (!hit) break;
+          dy += attempt % 2 === 0 ? -(rect.height + 8) : rect.height + 16;
+          s.style.translate = `${dx}px ${dy}px`;
+          rect = s.getBoundingClientRect();
+        }
+        placed.push(rect);
+      }
+    }
   };
 
   const applyEventToMap = (map: maplibregl.Map, ev: TimelineEvent, allEvents: TimelineEvent[]) => {
@@ -393,6 +449,33 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
           'circle-color': '#ffffff',
           'circle-stroke-color': ['get', 'color'],
           'circle-stroke-width': 2.5,
+        },
+      });
+
+      map.addSource('atlas-head', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      });
+      map.addLayer({
+        id: 'atlas-head-glow',
+        type: 'circle',
+        source: 'atlas-head',
+        paint: {
+          'circle-radius': 20,
+          'circle-color': ['get', 'color'],
+          'circle-opacity': 0.5,
+          'circle-blur': 0.75,
+        },
+      });
+      map.addLayer({
+        id: 'atlas-head-core',
+        type: 'circle',
+        source: 'atlas-head',
+        paint: {
+          'circle-radius': 7,
+          'circle-color': '#ffffff',
+          'circle-stroke-color': ['get', 'color'],
+          'circle-stroke-width': 3,
         },
       });
 
