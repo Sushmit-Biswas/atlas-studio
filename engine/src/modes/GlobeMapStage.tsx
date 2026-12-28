@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import maplibregl, { type GeoJSONSource } from 'maplibre-gl';
 import type { Episode, TimelineEvent } from '../types';
 import { clamp01, ease, lerp } from '../anim';
+import { addWorldLayers, highlightCountry } from '../worldLayers';
 
 interface GlobeMapStageProps {
   episode: Episode;
@@ -183,7 +184,7 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
         ? `<span style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;letter-spacing:0.06em;color:#e2e8f0;background:rgba(5,7,13,0.86);border:1px solid ${arcColor}66;padding:5px 12px;border-radius:8px;white-space:nowrap;">${arc.label}</span>`
         : '';
       el.innerHTML = `<span style="width:12px;height:12px;border-radius:9999px;background:#fff;border:2px solid ${arcColor};box-shadow:0 0 10px ${arcColor};display:inline-block;"></span>${lblHtml}`;
-      const m = new maplibregl.Marker({ element: el, anchor: 'left', offset: [-4, 0] })
+      const m = new maplibregl.Marker({ opacityWhenCovered: '0', element: el, anchor: 'left', offset: [-4, 0] })
         .setLngLat(arc.to)
         .addTo(map);
       stopMarkersRef.current.push(m);
@@ -223,6 +224,7 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
             el.className = `pointer-events-none flex items-center gap-1.5 ${flipLeft ? 'flex-row-reverse' : ''}`;
             el.innerHTML = `<span style="width:${isEndpoint ? 14 : 10}px;height:${isEndpoint ? 14 : 10}px;border-radius:9999px;background:#fff;border:2px solid ${ev.accent};box-shadow:0 0 12px ${ev.accent};display:inline-block;"></span><span style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;letter-spacing:0.06em;color:#f8fafc;background:rgba(5,7,13,0.84);border:1px solid ${ev.accent}55;padding:5px 12px;border-radius:8px;white-space:nowrap;">${lbl}</span>`;
             const m = new maplibregl.Marker({
+              opacityWhenCovered: '0',
               element: el,
               anchor: flipLeft ? 'right' : 'left',
               offset: flipLeft ? [7, 0] : [-5, 0],
@@ -250,6 +252,7 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
       nodesSource.setData({ type: 'FeatureCollection', features });
     }
 
+    highlightCountry(map, ev.coord);
     animateMap(map, ev, timeRef.current);
   };
 
@@ -321,6 +324,8 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
         });
       }
 
+      addWorldLayers(map);
+
       // Overlay Survey of India-aligned composite boundary when enabled (cached!)
       if (episode.showIndiaBoundary) {
         const layers = map.getStyle().layers ?? [];
@@ -340,8 +345,8 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
           type: 'fill',
           source: 'india-soi',
           paint: {
-            'fill-color': '#213754',
-            'fill-opacity': 0.45,
+            'fill-color': '#4a6f9f',
+            'fill-opacity': 0.9,
           },
         });
         map.addLayer({
@@ -494,7 +499,7 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
           } else {
             cel.innerHTML = `<span style="font-family:'Inter',sans-serif;font-size:28px;font-weight:600;letter-spacing:0.1em;color:rgba(203,213,225,0.52);white-space:nowrap;text-shadow:0 1px 5px rgba(0,0,0,0.95);">${cl.name}</span>`;
           }
-          const cm = new maplibregl.Marker({ element: cel, anchor: 'center' })
+          const cm = new maplibregl.Marker({ opacityWhenCovered: '0', element: cel, anchor: 'center' })
             .setLngLat(cl.coord)
             .addTo(map);
           contextMarkersRef.current.push(cm);
@@ -514,7 +519,7 @@ export const GlobeMapStage: React.FC<GlobeMapStageProps> = ({
     el.style.height = '18px';
     markerElRef.current = el;
 
-    const marker = new maplibregl.Marker({ element: el, anchor: 'center' })
+    const marker = new maplibregl.Marker({ opacityWhenCovered: '0', element: el, anchor: 'center' })
       .setLngLat(initialEv.coord)
       .addTo(map);
 

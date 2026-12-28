@@ -68,7 +68,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({ episode, activeEvent: ev
       <p key={`c-${ev.id}`} className="hud-caption atlas-caption-in" style={{ borderColor: ev.accent }}>
         {ev.caption}
       </p>
-      {isMap && <div className="hud-credit">© OpenStreetMap · OpenFreeMap · DataMeet</div>}
+      {isMap && <div className="hud-credit">© OpenStreetMap · OpenFreeMap · DataMeet · Natural Earth</div>}
     </div>
   );
 };
