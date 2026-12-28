@@ -21,13 +21,13 @@ export function addWorldLayers(map: maplibregl.Map) {
 
   map.addSource('world-land', { type: 'geojson', data: feature(topology, countries) });
   map.addSource('world-borders', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: borders } });
-  map.addLayer({ id: 'world-land-fill', type: 'fill', source: 'world-land', paint: { 'fill-color': '#35496a' } });
+  map.addLayer({ id: 'world-land-fill', type: 'fill', source: 'world-land', paint: { 'fill-color': '#35496a', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 5, 1, 6.5, 0] } });
   map.addLayer({
     id: 'world-land-active',
     type: 'fill',
     source: 'world-land',
     filter: ['==', ['get', 'name'], ''],
-    paint: { 'fill-color': '#4f7cba' },
+    paint: { 'fill-color': '#4f7cba', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 5, 1, 6.5, 0] },
   });
   map.addLayer({
     id: 'world-borders-line',

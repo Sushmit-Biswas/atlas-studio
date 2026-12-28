@@ -48,6 +48,19 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({ episode, activeEvent: ev
             {ev.mediaCaption && <figcaption>{ev.mediaCaption}</figcaption>}
           </figure>
         )}
+        {episode.ranking && (
+          <div className="ranking">
+            {episode.ranking
+              .filter((r) => r.at <= currentTime)
+              .sort((a, b) => b.km - a.km)
+              .map((r) => (
+                <div key={r.name} className="ranking-row" style={r.at === ev.time ? { color: ev.accent } : undefined}>
+                  <span>{r.name}</span>
+                  <i style={{ width: `${(r.km / 57.1) * 200 * ease((currentTime - r.at) / 1.6)}px` }} />
+                </div>
+              ))}
+          </div>
+        )}
       </div>
 
       {showMapPhoto && ev.mediaSrc && (

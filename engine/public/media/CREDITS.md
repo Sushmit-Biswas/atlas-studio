@@ -32,6 +32,15 @@ All listed files are local resized or cropped copies of the linked Wikimedia Com
 | `starship-launch.jpg` | Jenny Hautmann | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:SpaceX_Starbase_integration_tower_quick_disconnect_arm.jpg) |
 | `statue-of-unity.jpg` | Snehrashmi | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Statue_of_Unity.jpg) |
 | `taj-mahal.jpg` | Yann Forget; edited by Jim Carter | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Taj_Mahal_(Edited).jpeg) |
+| `tunnel-brenner.jpg` | BBT SE | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Brenner_Base_Tunnel_Aicha-Mauls.jpg) |
+| `tunnel-channel.jpg` | Billy69150 | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:TGV_TMST_3011-2_-_Sortie_Tunnel_sous_la_Manche_%C3%A0_Coquelles.jpg) |
+| `tunnel-gotthard.jpg` | Hannes Ortlieb | CC BY-SA 3.0 de | [Commons file](https://commons.wikimedia.org/wiki/File:20141120_gotthard-basistunnel02-wikipedia-hannes-ortlieb.jpg) |
+| `tunnel-guanjiao.jpg` | Henry Chen on flickr | CC BY-SA 2.0 | [Commons file](https://commons.wikimedia.org/wiki/File:NJ2-0074_and_0075_on_Qinghai-Tibet_Railway.jpg) |
+| `tunnel-koralm.jpg` | 113.10 | CC BY-SA 3.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Koralmtunnel_westportal_20071104.jpg) |
+| `tunnel-lotschberg.jpg` | Adrian Michael | CC BY-SA 3.0 | [Commons file](https://commons.wikimedia.org/wiki/File:L%C3%B6tschberg_Basistunnel_Nordportal.jpg) |
+| `tunnel-seikan.jpg` | PekePON | CC BY-SA 3.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Tappi-kaitei_Station3.jpg) |
+| `tunnel-songshan.jpg` | ChenSimon | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Guan-Hui_Platform_of_Dongguanxi_Railway_Station(20200103).jpg) |
+| `tunnel-yulhyeon.jpg` | Hajoon0102 | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:SRT_Class_120000.jpg) |
 | `vizhinjam.jpg` | Giridharseeman | CC0 | [Commons file](https://commons.wikimedia.org/wiki/File:MSC_IRINA_TRIVANDRUM_PORT_HD.jpg) |
 | `wenchang-launch.jpg` | China News Service | CC BY 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Launch_of_Tianhe_Core_Module_(Cropped).jpg) |
 

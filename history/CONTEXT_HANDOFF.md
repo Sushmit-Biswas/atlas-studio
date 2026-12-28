@@ -58,8 +58,9 @@
    - EP 03 extended to `194s` with Nepal/Namibia/Jersey qualifier beats (`episodes/03-crickets-road-to-2027/SOURCES.md`).
    - Map/globe episodes now show a large animated right-side `.map-photo` panel, glowing traveling route tip (`atlas-head`), and horizontal+vertical `declutter()` label avoidance.
    - **`D16` (v4 Bundled World Map):** Added `engine/src/worldLayers.ts` (`topojson-client` + `world-atlas` Natural Earth 50m) with automatic active-country highlighting, brightened `india-soi-fill` (`#4a6f9f` at `0.9`), zero disputed borders touching India, and `opacityWhenCovered: '0'` on globe markers. Verified visually on EP 01 (USA & India globe) and EP 02 (India/Gulf 2D map) with OpenFreeMap tiles loaded.
+   - **`D17` (v5 EP 04 — Longest Rail Tunnels on Earth):** Added `04-longest-rail-tunnels` (~4:08 countdown #8 to #1 + Brenner Base Tunnel 2032), growing `.ranking` bar chart in HUD, and zoom-fade (`5 -> 6.5`) on coarse Natural Earth land. All **9/9** EP 04 Wikimedia Commons photos downloaded, visually verified, and credited in `CREDITS-ep04.md` + master `CREDITS.md` (39/39 total media files credited).
 2. **Double-check GitHub visibility:** Verify `Sushmit-Biswas/atlas-studio` is set to **Private** (since `history/transcript-full.jsonl` is tracked).
-3. Export full 1080p MP4s of **EP 05** (suggested #1 upload), **EP 02**, **EP 03**, and **EP 01** using `scripts/export-animated.mjs`.
-4. Add **vertical 9:16 export** for Shorts (still open).
+3. **Publish before making EP 06:** Export & upload **EP 05** first, then **EP 04** a few days later, and compare viewer retention before starting EP 06.
+4. **Full exports pending:** `04-longest-rail-tunnels` (full 248s MP4), EP 01, EP 02, EP 03, plus vertical **9:16 export** for Shorts.
 5. Add **user's own voiceover** (when available) or local `kokoro-onnx` (Apache 2.0) narration for YPP safety.
 6. Build next high-value blue-ocean episodes: **TT & Badminton 2026 World Map**, **AI Gigawatt Campuses + Dholera Fab**.

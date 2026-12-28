@@ -124,4 +124,6 @@ export interface Episode {
   attribution: string;
   events: TimelineEvent[];
   scaleItems?: ScaleItem[];
+  /** Length leaderboard that fills in as each entry's beat starts */
+  ranking?: { name: string; km: number; at: number }[];
 }

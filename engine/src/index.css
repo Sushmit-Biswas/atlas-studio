@@ -122,3 +122,8 @@
 .card-stat-label { font-size: 30px; color: #93a9c4; }
 
 .maplibregl-marker span[style*='font-size'] { font-family: 'Archivo', sans-serif !important; letter-spacing: 0 !important; }
+
+.ranking { margin-top: 28px; display: flex; flex-direction: column; gap: 10px; }
+.ranking-row { display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 600; color: #f2eee3; }
+.ranking-row span { width: 230px; white-space: nowrap; }
+.ranking-row i { display: block; height: 16px; background: currentColor; }
