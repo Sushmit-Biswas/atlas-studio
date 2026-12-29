@@ -7,6 +7,7 @@ All listed files are local resized or cropped copies of the linked Wikimedia Com
 | `baikonur-soyuz.jpg` | Bill Ingalls / NASA | Public domain | [Commons file](https://commons.wikimedia.org/wiki/File:Baikonur_Cosmodrome_Soyuz_launch_pad.jpg) |
 | `bengaluru-metro.jpg` | Fly2Blue | CC0 | [Commons file](https://commons.wikimedia.org/wiki/File:Namma_metro.jpg) |
 | `bullet-train-hsr.jpg` | 電車(新幹線)でゴー！ | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Shinkariyado_park_under_Tokaido_Shinkansen_viaduct_03.jpg) |
+| `burj-khalifa.jpg` | imran shahabuddin | CC BY 2.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Burj_Khalifa_(worlds_tallest_building)_and_the_Dubai_skyline_(25781049892).jpg) |
 | `chenab-bridge.jpg` | Konkan Railway Corporation Limited / Ministry of Railways | GODL-India | [Commons file](https://commons.wikimedia.org/wiki/File:Chenab_Rail_Bridge,_Reasi_district,_Jammu_and_Kashmir,_India.jpg) |
 | `cricket-ahmedabad.jpg` | A Cricket Premi | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Narendra_Modi_Stadium_view_from_the_gallery.jpg) |
 | `cricket-harare.jpg` | RIDHVAN SHARMA | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Harare_sports_club.jpg) |
@@ -19,6 +20,7 @@ All listed files are local resized or cropped copies of the linked Wikimedia Com
 | `expressway.jpg` | In Transit | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Hilalpur_Toll_Plaza_(28343).jpg) |
 | `falcon9-cape.jpg` | NASA's Scientific Visualization Studio / SpaceX | CC0 | [Commons file](https://commons.wikimedia.org/wiki/File:STORIE_Launch_and_Install_on_the_Space_Station_(SVS15043_-_4~orig).jpg) |
 | `jeddah-tower.jpg` | Unknown (Commons source page) | CC0 | [Commons file](https://commons.wikimedia.org/wiki/File:Jeddah_Tower_in_November_2026.jpg) |
+| `lotte-world-tower.jpg` | mauveine.kim | CC0 | [Commons file](https://commons.wikimedia.org/wiki/File:Seoul_Skyline_Night_2018.jpg) |
 | `merdeka-118.jpg` | DvTor8303 | CC0 | [Commons file](https://commons.wikimedia.org/wiki/File:Merdeka_118_20260425_(1).jpg) |
 | `mumbai-metro3.jpg` | Historical Trains | CC0 | [Commons file](https://commons.wikimedia.org/wiki/File:Metro_Line_3_Rake_at_Aarey_Metro_Station.jpg) |
 | `namo-bharat.jpg` | Ravi Dwivedi | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:RRTS_train.jpg) |
@@ -28,6 +30,7 @@ All listed files are local resized or cropped copies of the linked Wikimedia Com
 | `petronas-towers.jpg` | James Kerwin | CC BY 2.0 | [Commons file](https://commons.wikimedia.org/wiki/File:The_Twins_SE_Asia_2019_(49171985716).jpg) |
 | `pslv-sriharikota.jpg` | ISRO, Department of Space, Government of India | GODL-India | [Commons file](https://commons.wikimedia.org/wiki/File:PSLVC62.webp) |
 | `qutub-minar.jpg` | Wasir kasab | CC BY 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Qutb_Minar_2022.jpg) |
+| `shanghai-tower.jpg` | Ermell | CC0 | [Commons file](https://commons.wikimedia.org/wiki/File:Shanghai_Shanghai_Tower_5166304.jpg) |
 | `sonamarg-tunnel.jpg` | Alpha beetain | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:West_Portal_-_Z_Morh.png) |
 | `starship-launch.jpg` | Jenny Hautmann | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:SpaceX_Starbase_integration_tower_quick_disconnect_arm.jpg) |
 | `statue-of-unity.jpg` | Snehrashmi | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Statue_of_Unity.jpg) |
@@ -48,4 +51,4 @@ The separately licensed GODL-India entries may be reused under the linked licens
 
 ## Removed from use
 
-Unverified synthetic artwork and photos with unresolved provenance or material commercial-use concerns were removed instead of being represented as documentary photographs: `nmia-airport.jpg`, `skyroot-vikram.jpg`, `starship-flight.jpg`, `dubai-skyline.jpg`, `burj-khalifa.jpg`, `lotte-world-tower.jpg`, `shanghai-tower.jpg`, and `zojila.jpg`.
+Unverified synthetic artwork and photos with unresolved provenance or material commercial-use concerns were removed instead of being represented as documentary photographs: `nmia-airport.jpg`, `skyroot-vikram.jpg`, `starship-flight.jpg`, `dubai-skyline.jpg`, and `zojila.jpg`.

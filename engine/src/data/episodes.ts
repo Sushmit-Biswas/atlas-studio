@@ -466,6 +466,7 @@ export const EPISODE_SKYSCRAPERS: Episode = {
     // === TITLE CARD (10–16s) ===
     {
       id: 'title',
+      gallery: ['/media/burj-khalifa.jpg'],
       time: 10,
       sceneKind: 'title',
       heroValue: '1199 → 2028',
@@ -682,6 +683,8 @@ export const EPISODE_SKYSCRAPERS: Episode = {
     },
     {
       id: 'sc-lotte',
+      mediaSrc: '/media/lotte-world-tower.jpg',
+      mediaCaption: 'Lotte World Tower, Seoul',
       time: 101,
       chapterLabel: 'ACT III · MODERN ASIA',
       heroValue: '555 m',
@@ -701,6 +704,8 @@ export const EPISODE_SKYSCRAPERS: Episode = {
     },
     {
       id: 'sc-shanghai',
+      mediaSrc: '/media/shanghai-tower.jpg',
+      mediaCaption: 'Shanghai Tower',
       time: 112,
       chapterLabel: 'ACT III · MODERN ASIA',
       heroValue: '632 m',
@@ -742,6 +747,7 @@ export const EPISODE_SKYSCRAPERS: Episode = {
     // === ACT IV (134–194s) ===
     {
       id: 'act4',
+      gallery: ['/media/jeddah-tower.jpg', '/media/burj-khalifa.jpg'],
       time: 134,
       sceneKind: 'chapter',
       chapterLabel: 'ACT IV · DEC 2026 BREAKING RACE',
@@ -798,6 +804,8 @@ export const EPISODE_SKYSCRAPERS: Episode = {
     },
     {
       id: 'sc-burj-khalifa',
+      mediaSrc: '/media/burj-khalifa.jpg',
+      mediaCaption: 'Burj Khalifa, Dubai',
       time: 166,
       chapterLabel: 'ACT IV · DEC 2026 RACE',
       heroValue: '828 m',
