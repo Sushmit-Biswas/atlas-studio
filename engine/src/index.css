@@ -127,3 +127,17 @@
 .ranking-row { display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 600; color: #f2eee3; }
 .ranking-row span { width: 230px; white-space: nowrap; }
 .ranking-row i { display: block; height: 16px; background: currentColor; }
+
+/* 9:16 Shorts */
+.short { position: fixed; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: top left; overflow: hidden; background: #07111f; color: #f2eee3; font-family: 'Archivo', sans-serif; }
+.short-head { position: absolute; left: 70px; right: 130px; top: 170px; font-size: 128px; text-wrap: balance; }
+.short-value { position: absolute; left: 70px; top: 455px; font-size: 200px; font-variant-numeric: tabular-nums; }
+.short-chart { position: absolute; left: 70px; width: 870px; top: 680px; height: 640px; display: flex; align-items: flex-end; gap: 30px; border-bottom: 4px solid #f2eee366; }
+.short-photo { height: 600px; max-width: 320px; object-fit: contain; object-position: left bottom; }
+.short-towers { position: relative; flex: 1; height: 100%; display: flex; align-items: flex-end; }
+.short-name { position: absolute; top: calc(100% + 8px); font-size: 40px; white-space: nowrap; }
+.short-slot { position: relative; flex: 1; min-width: 0; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.short-km { position: absolute; left: 0; right: 0; border-top: 4px dashed #ffb000; }
+.short-km span { position: absolute; left: 0; bottom: 8px; font-size: 44px; color: #ffb000; }
+.short-caption { position: absolute; left: 70px; right: 150px; top: 1400px; margin: 0; padding-left: 28px; border-left: 10px solid; font-size: 52px; font-weight: 600; line-height: 1.3; }
+.short-brand { position: absolute; left: 70px; top: 90px; font-size: 36px; color: #93a9c4; }

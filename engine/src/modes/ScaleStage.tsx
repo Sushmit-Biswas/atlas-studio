@@ -3,7 +3,7 @@ import type { Episode, TimelineEvent, TowerSilhouette } from '../types';
 import { clamp01, ease, lerp } from '../anim';
 
 /** viewBox width / height, so zoomed-in silhouettes keep true proportions */
-const RATIO: Record<TowerSilhouette, number> = {
+export const RATIO: Record<TowerSilhouette, number> = {
   'qutub-minar': 40 / 73, 'taj-mahal': 90 / 73, 'statue-of-unity': 80 / 182, 'eiffel-tower': 120 / 330,
   'empire-state': 100 / 443, 'petronas-towers': 110 / 452, 'one-wtc': 100 / 541, 'lotte-world-tower': 90 / 555,
   'shanghai-tower': 100 / 632, 'merdeka-118': 110 / 679, 'burj-azizi': 100 / 725, 'burj-khalifa': 120 / 828,
@@ -22,7 +22,7 @@ interface ScaleStageProps {
  * Jeddah Tower matches Adrian Smith + Gordon Gill's sweeping tri-wing base +
  * sharp asymmetrical cantilevered sky terrace at ~630 m (Level 157).
  */
-const TowerSvg: React.FC<{
+export const TowerSvg: React.FC<{
   kind: TowerSilhouette;
   accent: string;
   isActive: boolean;
