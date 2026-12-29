@@ -26,27 +26,40 @@ export const SceneCardOverlay: React.FC<SceneCardProps> = ({ episode, event, cur
             </div>
           ))}
         </div>
-        {/* Clean single callout for a new channel (no empty "Watch next" placeholder box) */}
+        {/* Left-aligned callout + CTA pill; right 360px kept clear for YouTube Studio Subscribe end-screen element */}
         <div
           style={{
             display: 'flex',
-            alignItems: 'center',
+            alignItems: 'flex-end',
             justifyContent: 'space-between',
             borderTop: '2px solid #f2eee322',
-            paddingTop: 40,
+            paddingTop: 36,
+            gap: 48,
           }}
         >
-          <div>
+          <div style={{ maxWidth: 1120 }}>
             <div className="display" style={{ fontSize: 64, color: '#ffb000' }}>
               Subscribe for more visual stories
             </div>
             <div style={{ fontSize: 30, color: '#93a9c4', marginTop: 10 }}>
               New maps, engineering comparisons, and data documentaries.
             </div>
+            <div
+              className="display"
+              style={{
+                display: 'inline-block',
+                marginTop: 24,
+                fontSize: 40,
+                color: '#07111f',
+                background: '#ffb000',
+                padding: '14px 36px',
+                borderRadius: 12,
+              }}
+            >
+              {event.ctaLabel ?? 'Comment below'}
+            </div>
           </div>
-          <div className="display" style={{ fontSize: 42, color: '#07111f', background: '#ffb000', padding: '18px 42px', borderRadius: 12 }}>
-            {event.ctaLabel ?? 'Comment below'}
-          </div>
+          <div style={{ width: 360, height: 220, flexShrink: 0 }} aria-hidden="true" />
         </div>
       </div>
     );
