@@ -1,4 +1,4 @@
-export type EpisodeMode = 'globe' | 'map' | 'scale';
+export type EpisodeMode = 'globe' | 'map' | 'scale' | 'span';
 
 export type SceneKind = 'data' | 'hook' | 'title' | 'chapter' | 'outro';
 

@@ -10,7 +10,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({ episode, activeEvent: ev
   if (ev.sceneKind && ev.sceneKind !== 'data') {
     return <SceneCardOverlay episode={episode} event={ev} currentTime={currentTime} />;
   }
-  const isMap = episode.mode !== 'scale';
+  const isMap = episode.mode === 'map' || episode.mode === 'globe';
   const showMapPhoto = isMap && Boolean(ev.mediaSrc);
   const photoIn = ease((currentTime - ev.time) / 0.65);
 
@@ -48,7 +48,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({ episode, activeEvent: ev
             {ev.mediaCaption && <figcaption>{ev.mediaCaption}</figcaption>}
           </figure>
         )}
-        {episode.ranking && (
+        {episode.ranking && episode.mode !== 'span' && (
           <div className="ranking">
             {episode.ranking
               .filter((r) => r.at <= currentTime)

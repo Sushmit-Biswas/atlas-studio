@@ -3,6 +3,7 @@ import type maplibregl from 'maplibre-gl';
 import { EPISODES } from './data/episodes';
 import { GlobeMapStage } from './modes/GlobeMapStage';
 import { ScaleStage } from './modes/ScaleStage';
+import { SpanStage } from './modes/SpanStage';
 import { HudOverlay } from './components/HudOverlay';
 import { StudioControls, VideoTimelineRail } from './components/TimelineBar';
 import { ProceduralAudio } from './proceduralAudio';
@@ -113,7 +114,7 @@ export const App: React.FC = () => {
         a.currentTime = (timeSec - start) * 1000;
       }
       const map = mapRef.current;
-      if (map && episode.mode !== 'scale') {
+      if (map && episode.mode !== 'scale' && episode.mode !== 'span') {
         map.triggerRepaint();
         await new Promise((r) => requestAnimationFrame(r));
         await new Promise<void>((resolve) => {
@@ -130,7 +131,7 @@ export const App: React.FC = () => {
         });
       }
     };
-    if (episode.mode === 'scale') {
+    if (episode.mode === 'scale' || episode.mode === 'span') {
       window.__ATLAS_READY__ = true;
     }
   }, [episode, captureMode]);
@@ -170,6 +171,8 @@ export const App: React.FC = () => {
         >
           {episode.mode === 'scale' ? (
             <ScaleStage episode={episode} activeEvent={activeEvent} aspect="16:9" currentTime={currentTime} />
+          ) : episode.mode === 'span' ? (
+            <SpanStage episode={episode} activeEvent={activeEvent} currentTime={currentTime} />
           ) : (
             <GlobeMapStage
               episode={episode}

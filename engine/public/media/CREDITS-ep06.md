@@ -1,0 +1,9 @@
+- bridge-canakkale.jpg by Zafer, Public domain, https://commons.wikimedia.org/wiki/File:1915_%C3%87anakkale_Bridge_20220327.jpg
+- bridge-xihoumen.jpg by Glabb, Public domain, https://commons.wikimedia.org/wiki/File:Xihoumen_Bridge.JPG
+- bridge-akashi.jpg by clear_and_sunny, CC BY 3.0, https://commons.wikimedia.org/wiki/File:%E6%98%8E%E7%9F%B3%E6%B5%B7%E5%B3%A1%E5%A4%A7%E6%A9%8B_-_panoramio_(1)_(cropped).jpg
+- bridge-greatbelt.jpg by Sendelbach (talk), Public domain, https://commons.wikimedia.org/wiki/File:Storeb%C3%A6ltsbroen_from_Sj%C3%A6lland.jpg
+- bridge-yangsigang.jpg by Glabb, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Yangsigang_Bridge1.JPG
+- bridge-shenzhong.jpg by Shujianyang, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Shenzhen-Zhongshan_Link_2025.06.jpg
+- bridge-xianxin.jpg by Glabb, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:The_Nanjing_Xianxin_Yangtze_River_Bridge.jpg
+- bridge-zhangjinggao.jpg by Glabb, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:The_Zhangjinggao_Yangtze_River_Bridge_3.jpg
+- bridge-nansha.jpg by Glabb, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Nansha_Bridge-3.jpg

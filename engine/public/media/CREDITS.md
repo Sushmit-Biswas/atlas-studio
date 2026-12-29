@@ -6,6 +6,15 @@ All listed files are local resized or cropped copies of the linked Wikimedia Com
 |---|---|---|---|
 | `baikonur-soyuz.jpg` | Bill Ingalls / NASA | Public domain | [Commons file](https://commons.wikimedia.org/wiki/File:Baikonur_Cosmodrome_Soyuz_launch_pad.jpg) |
 | `bengaluru-metro.jpg` | Fly2Blue | CC0 | [Commons file](https://commons.wikimedia.org/wiki/File:Namma_metro.jpg) |
+| `bridge-akashi.jpg` | clear_and_sunny | CC BY 3.0 | [Commons file](https://commons.wikimedia.org/wiki/File:%E6%98%8E%E7%9F%B3%E6%B5%B7%E5%B3%A1%E5%A4%A7%E6%A9%8B_-_panoramio_(1)_(cropped).jpg) |
+| `bridge-canakkale.jpg` | Zafer | Public domain | [Commons file](https://commons.wikimedia.org/wiki/File:1915_%C3%87anakkale_Bridge_20220327.jpg) |
+| `bridge-greatbelt.jpg` | Sendelbach | Public domain | [Commons file](https://commons.wikimedia.org/wiki/File:Storeb%C3%A6ltsbroen_from_Sj%C3%A6lland.jpg) |
+| `bridge-nansha.jpg` | Glabb | CC BY-SA 3.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Nansha_Bridge-3.jpg) |
+| `bridge-shenzhong.jpg` | Shujianyang | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Shenzhen-Zhongshan_Link_2025.06.jpg) |
+| `bridge-xianxin.jpg` | Glabb | CC BY-SA 3.0 | [Commons file](https://commons.wikimedia.org/wiki/File:The_Nanjing_Xianxin_Yangtze_River_Bridge.jpg) |
+| `bridge-xihoumen.jpg` | Glabb | Public domain | [Commons file](https://commons.wikimedia.org/wiki/File:Xihoumen_Bridge.JPG) |
+| `bridge-yangsigang.jpg` | Glabb | CC BY-SA 3.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Yangsigang_Bridge1.JPG) |
+| `bridge-zhangjinggao.jpg` | Glabb | CC BY-SA 3.0 | [Commons file](https://commons.wikimedia.org/wiki/File:The_Zhangjinggao_Yangtze_River_Bridge_3.jpg) |
 | `bullet-train-hsr.jpg` | 電車(新幹線)でゴー！ | CC BY-SA 4.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Shinkariyado_park_under_Tokaido_Shinkansen_viaduct_03.jpg) |
 | `burj-khalifa.jpg` | imran shahabuddin | CC BY 2.0 | [Commons file](https://commons.wikimedia.org/wiki/File:Burj_Khalifa_(worlds_tallest_building)_and_the_Dubai_skyline_(25781049892).jpg) |
 | `chenab-bridge.jpg` | Konkan Railway Corporation Limited / Ministry of Railways | GODL-India | [Commons file](https://commons.wikimedia.org/wiki/File:Chenab_Rail_Bridge,_Reasi_district,_Jammu_and_Kashmir,_India.jpg) |
